@@ -48,7 +48,7 @@ class _GlassContainerState extends State<GlassContainer> {
     final cardDecoration = BoxDecoration(
       color: isDark
           ? theme.colorScheme.surface.withValues(alpha: _isHovered ? 0.95 : 0.85)
-          : const Color(0xFFFAFBFF).withValues(alpha: _isHovered ? 1.0 : 0.97),
+          : theme.colorScheme.surface.withValues(alpha: _isHovered ? 1.0 : 0.96),
       borderRadius: BorderRadius.circular(widget.borderRadius),
       border: Border.all(
         color: effectiveBorderColor,

@@ -1,0 +1,5 @@
+# Optional dependencies for enhanced microphone input and desktop audio.
+# Note: The core bot works with Python 3.9+ standard library out-of-the-box!
+
+SpeechRecognition>=3.10.0
+pyttsx3>=2.90

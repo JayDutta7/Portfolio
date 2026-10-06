@@ -44,10 +44,24 @@ class _EyeCatchingMeshPainter extends CustomPainter {
     }
   }
 
-  /// Eye-Catching Night Mode: 4-Orb Aurora Nebula, Cyber Matrix Grid, Crosshairs & Depth Vignette
+  /// Deep Midnight Obsidian Night Mode: Cosmic Aurora Nebula, Precision Micro-Grid & Falloff Vignette
   void _paintNightMode(Canvas canvas, Size size) {
-    // 1. Multi-Orb Aurora Nebula Glows
-    // Orb 1: Cyan & Electric Blue glow behind Hero Orbit Avatar
+    // 0. Base Cosmic Depth Gradient
+    final bgPaint = Paint()
+      ..shader = ui.Gradient.linear(
+        Offset.zero,
+        Offset(0, size.height),
+        [
+          const Color(0xFF070B18), // Deep cosmic midnight top
+          const Color(0xFF05070E), // Pure obsidian void mid
+          const Color(0xFF03050A), // Deep void bottom
+        ],
+        const [0.0, 0.45, 1.0],
+      );
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
+
+    // 1. Refined Cosmic Aurora Nebula Glows (Smooth, subtle atmospheric breathing)
+    // Orb 1: Electric Cyan & Sapphire aura behind Hero Orbit Avatar
     final orb1Center = Offset(size.width * 0.76, 220);
     final orb1Radius = (size.width * 0.42).clamp(360.0, 560.0);
     final orb1Paint = Paint()
@@ -55,15 +69,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb1Center,
         orb1Radius,
         [
-          const Color(0xFF06B6D4).withValues(alpha: 0.22),
-          const Color(0xFF3B82F6).withValues(alpha: 0.12),
+          const Color(0xFF06B6D4).withValues(alpha: 0.16),
+          const Color(0xFF3B82F6).withValues(alpha: 0.08),
           Colors.transparent,
         ],
         const [0.0, 0.45, 1.0],
       );
     canvas.drawCircle(orb1Center, orb1Radius, orb1Paint);
 
-    // Orb 2: Royal Indigo & Violet glow behind Greeting & Hero Title
+    // Orb 2: Deep Cosmic Violet & Royal Indigo behind Greeting & Hero Title
     final orb2Center = Offset(size.width * 0.20, 240);
     final orb2Radius = (size.width * 0.38).clamp(320.0, 500.0);
     final orb2Paint = Paint()
@@ -71,15 +85,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb2Center,
         orb2Radius,
         [
-          const Color(0xFF8B5CF6).withValues(alpha: 0.20),
-          const Color(0xFF6366F1).withValues(alpha: 0.10),
+          const Color(0xFF8B5CF6).withValues(alpha: 0.14),
+          const Color(0xFF6366F1).withValues(alpha: 0.07),
           Colors.transparent,
         ],
         const [0.0, 0.50, 1.0],
       );
     canvas.drawCircle(orb2Center, orb2Radius, orb2Paint);
 
-    // Orb 3: Iridescent Magenta / Purple shimmer (Center/Mid)
+    // Orb 3: Cosmic Magenta & Purple shimmer (Mid/Projects area)
     final orb3Center = Offset(size.width * 0.85, size.height * 0.54);
     final orb3Radius = (size.width * 0.35).clamp(300.0, 480.0);
     final orb3Paint = Paint()
@@ -87,15 +101,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb3Center,
         orb3Radius,
         [
-          const Color(0xFFEC4899).withValues(alpha: 0.14),
-          const Color(0xFFA855F7).withValues(alpha: 0.08),
+          const Color(0xFFD946EF).withValues(alpha: 0.08),
+          const Color(0xFFA855F7).withValues(alpha: 0.04),
           Colors.transparent,
         ],
         const [0.0, 0.48, 1.0],
       );
     canvas.drawCircle(orb3Center, orb3Radius, orb3Paint);
 
-    // Orb 4: Emerald & Cyan aurora glow (Bottom)
+    // Orb 4: Deep Teal & Emerald aurora glow (Bottom/Skills area)
     final orb4Center = Offset(size.width * 0.15, size.height * 0.82);
     final orb4Radius = (size.width * 0.36).clamp(320.0, 460.0);
     final orb4Paint = Paint()
@@ -103,16 +117,16 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb4Center,
         orb4Radius,
         [
-          const Color(0xFF10B981).withValues(alpha: 0.16),
-          const Color(0xFF06B6D4).withValues(alpha: 0.08),
+          const Color(0xFF10B981).withValues(alpha: 0.09),
+          const Color(0xFF06B6D4).withValues(alpha: 0.04),
           Colors.transparent,
         ],
         const [0.0, 0.45, 1.0],
       );
     canvas.drawCircle(orb4Center, orb4Radius, orb4Paint);
 
-    // 2. Batched Cyber Matrix Grid
-    const double spacing = 48.0;
+    // 2. Linear / CAD Style Micro-Grid
+    const double spacing = 56.0;
     final int numCols = (size.width / spacing).ceil();
     final int numRows = (size.height / spacing).ceil();
 
@@ -151,45 +165,44 @@ class _EyeCatchingMeshPainter extends CustomPainter {
       for (int j = 0; j <= numRows; j++) {
         final double y = j * spacing;
         if (i % 4 == 0 && j % 4 == 0) {
-          // High-tech "+" crosshair marker at major grid coordinates
-          crosshairsPath.moveTo(x - 5, y);
-          crosshairsPath.lineTo(x + 5, y);
-          crosshairsPath.moveTo(x, y - 5);
-          crosshairsPath.lineTo(x, y + 5);
+          crosshairsPath.moveTo(x - 4, y);
+          crosshairsPath.lineTo(x + 4, y);
+          crosshairsPath.moveTo(x, y - 4);
+          crosshairsPath.lineTo(x, y + 4);
         } else if ((i + j) % 3 == 0) {
           starPoints.add(Offset(x, y));
         }
       }
     }
 
-    // Batched Line Draws (Only 3 draw calls for all thousands of grid elements)
+    // Batched Line Draws
     final regularPaint = Paint()
-      ..color = const Color(0xFF38BDF8).withValues(alpha: 0.038)
+      ..color = const Color(0xFF38BDF8).withValues(alpha: 0.024)
       ..strokeWidth = 0.6
       ..style = PaintingStyle.stroke;
     canvas.drawPath(regularLinesPath, regularPaint);
 
     final majorPaint = Paint()
-      ..color = const Color(0xFF06B6D4).withValues(alpha: 0.085)
+      ..color = const Color(0xFF06B6D4).withValues(alpha: 0.055)
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
     canvas.drawPath(majorLinesPath, majorPaint);
 
     final crosshairPaint = Paint()
-      ..color = const Color(0xFF38BDF8).withValues(alpha: 0.38)
+      ..color = const Color(0xFF38BDF8).withValues(alpha: 0.22)
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
     canvas.drawPath(crosshairsPath, crosshairPaint);
 
     if (starPoints.isNotEmpty) {
       final dotPaint = Paint()
-        ..color = const Color(0xFF818CF8).withValues(alpha: 0.18)
-        ..strokeWidth = 2.0
+        ..color = const Color(0xFF818CF8).withValues(alpha: 0.12)
+        ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round;
       canvas.drawPoints(ui.PointMode.points, starPoints, dotPaint);
     }
 
-    // 3. Cinematic Vignette Depth Falloff (smooth perimeter fade)
+    // 3. Cinematic Vignette Depth Falloff (smooth perimeter fade to obsidian)
     final vignetteCenter = Offset(size.width * 0.5, size.height * 0.4);
     final vignetteRadius = (size.width * 0.75).clamp(500.0, 1400.0);
     final vignettePaint = Paint()
@@ -198,32 +211,32 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         vignetteRadius,
         [
           Colors.transparent,
-          const Color(0xFF06080F).withValues(alpha: 0.40),
+          const Color(0xFF05070E).withValues(alpha: 0.65),
         ],
         const [0.55, 1.0],
       );
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), vignettePaint);
   }
 
-  /// Eye-Catching Light Mode: Warm Sky Gradient Canvas, Vibrant 4-Orb Aurora Nebula,
-  /// Premium Indigo Cyber Matrix Grid, Crosshairs & Warm Lavender Vignette.
+  /// Pristine Pearl & Soft Daylight Mode: Clean Editorial Canvas, Diffused Pastel Washes,
+  /// Architectural Micro-Grid & Gentle Vignette.
   void _paintLightMode(Canvas canvas, Size size) {
-    // 0. Sky Gradient Base Layer — Warm vertical gradient that gives depth & directionality
+    // 0. Pristine Pearl Daylight Base Gradient
     final skyGradientPaint = Paint()
       ..shader = ui.Gradient.linear(
         Offset.zero,
         Offset(0, size.height),
         [
-          const Color(0xFFE0F2FE), // Sky-blue top
-          const Color(0xFFF0F4FF), // Warm white mid
-          const Color(0xFFEDE9FE), // Gentle lavender bottom
+          const Color(0xFFF0F7FF), // Soft morning sky mist top
+          const Color(0xFFF8FAFC), // Pure pearl white mid
+          const Color(0xFFF8F9FD), // Gentle warm pearl bottom
         ],
-        const [0.0, 0.45, 1.0],
+        const [0.0, 0.40, 1.0],
       );
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), skyGradientPaint);
 
-    // 1. Multi-Orb Aurora Nebula Glows (boosted alpha for vibrant pastel washes)
-    // Orb 1: Cyan & Electric Blue glow behind Hero Orbit Avatar
+    // 1. Soft, Diffused Daylight Ambient Orbs
+    // Orb 1: Soft airy cyan mist behind Hero Orbit Avatar
     final orb1Center = Offset(size.width * 0.76, 220);
     final orb1Radius = (size.width * 0.42).clamp(360.0, 560.0);
     final orb1Paint = Paint()
@@ -231,15 +244,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb1Center,
         orb1Radius,
         [
-          const Color(0xFF0EA5E9).withValues(alpha: 0.32),
-          const Color(0xFF38BDF8).withValues(alpha: 0.18),
+          const Color(0xFF38BDF8).withValues(alpha: 0.12),
+          const Color(0xFF7DD3FC).withValues(alpha: 0.05),
           Colors.transparent,
         ],
         const [0.0, 0.45, 1.0],
       );
     canvas.drawCircle(orb1Center, orb1Radius, orb1Paint);
 
-    // Orb 2: Royal Indigo & Violet glow behind Greeting & Hero Title
+    // Orb 2: Soft lavender indigo mist behind Greeting & Hero Title
     final orb2Center = Offset(size.width * 0.20, 240);
     final orb2Radius = (size.width * 0.38).clamp(320.0, 500.0);
     final orb2Paint = Paint()
@@ -247,15 +260,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb2Center,
         orb2Radius,
         [
-          const Color(0xFF818CF8).withValues(alpha: 0.30),
-          const Color(0xFFA78BFA).withValues(alpha: 0.18),
+          const Color(0xFF818CF8).withValues(alpha: 0.10),
+          const Color(0xFFA5B4FC).withValues(alpha: 0.04),
           Colors.transparent,
         ],
         const [0.0, 0.50, 1.0],
       );
     canvas.drawCircle(orb2Center, orb2Radius, orb2Paint);
 
-    // Orb 3: Iridescent Rose & Pink shimmer (Center/Mid)
+    // Orb 3: Gentle rose blush (Center/Mid)
     final orb3Center = Offset(size.width * 0.85, size.height * 0.54);
     final orb3Radius = (size.width * 0.35).clamp(300.0, 480.0);
     final orb3Paint = Paint()
@@ -263,15 +276,15 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb3Center,
         orb3Radius,
         [
-          const Color(0xFFF472B6).withValues(alpha: 0.26),
-          const Color(0xFFFB7185).withValues(alpha: 0.14),
+          const Color(0xFFF472B6).withValues(alpha: 0.06),
+          const Color(0xFFFDA4AF).withValues(alpha: 0.03),
           Colors.transparent,
         ],
         const [0.0, 0.48, 1.0],
       );
     canvas.drawCircle(orb3Center, orb3Radius, orb3Paint);
 
-    // Orb 4: Emerald & Cyan aurora glow (Bottom)
+    // Orb 4: Subtle mint wash (Bottom)
     final orb4Center = Offset(size.width * 0.15, size.height * 0.82);
     final orb4Radius = (size.width * 0.36).clamp(320.0, 460.0);
     final orb4Paint = Paint()
@@ -279,16 +292,16 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         orb4Center,
         orb4Radius,
         [
-          const Color(0xFF34D399).withValues(alpha: 0.28),
-          const Color(0xFF06B6D4).withValues(alpha: 0.16),
+          const Color(0xFF34D399).withValues(alpha: 0.07),
+          const Color(0xFF6EE7B7).withValues(alpha: 0.03),
           Colors.transparent,
         ],
         const [0.0, 0.45, 1.0],
       );
     canvas.drawCircle(orb4Center, orb4Radius, orb4Paint);
 
-    // 2. Batched Cyber Matrix Grid (richer indigo tones for light mode visibility)
-    const double spacing = 48.0;
+    // 2. Architectural Precision Micro-Grid
+    const double spacing = 56.0;
     final int numCols = (size.width / spacing).ceil();
     final int numRows = (size.height / spacing).ceil();
 
@@ -327,45 +340,44 @@ class _EyeCatchingMeshPainter extends CustomPainter {
       for (int j = 0; j <= numRows; j++) {
         final double y = j * spacing;
         if (i % 4 == 0 && j % 4 == 0) {
-          // High-tech "+" crosshair marker at major grid coordinates
-          crosshairsPath.moveTo(x - 5, y);
-          crosshairsPath.lineTo(x + 5, y);
-          crosshairsPath.moveTo(x, y - 5);
-          crosshairsPath.lineTo(x, y + 5);
+          crosshairsPath.moveTo(x - 4, y);
+          crosshairsPath.lineTo(x + 4, y);
+          crosshairsPath.moveTo(x, y - 4);
+          crosshairsPath.lineTo(x, y + 4);
         } else if ((i + j) % 3 == 0) {
           starPoints.add(Offset(x, y));
         }
       }
     }
 
-    // Batched Line Draws (same 3-call pattern as dark mode, richer indigo palette)
+    // Batched Line Draws
     final regularPaint = Paint()
-      ..color = const Color(0xFF818CF8).withValues(alpha: 0.13)
+      ..color = const Color(0xFF64748B).withValues(alpha: 0.045)
       ..strokeWidth = 0.6
       ..style = PaintingStyle.stroke;
     canvas.drawPath(regularLinesPath, regularPaint);
 
     final majorPaint = Paint()
-      ..color = const Color(0xFF6366F1).withValues(alpha: 0.20)
+      ..color = const Color(0xFF475569).withValues(alpha: 0.08)
       ..strokeWidth = 0.8
       ..style = PaintingStyle.stroke;
     canvas.drawPath(majorLinesPath, majorPaint);
 
     final crosshairPaint = Paint()
-      ..color = const Color(0xFF4F46E5).withValues(alpha: 0.40)
+      ..color = const Color(0xFF334155).withValues(alpha: 0.18)
       ..strokeWidth = 1.0
       ..style = PaintingStyle.stroke;
     canvas.drawPath(crosshairsPath, crosshairPaint);
 
     if (starPoints.isNotEmpty) {
       final dotPaint = Paint()
-        ..color = const Color(0xFF6366F1).withValues(alpha: 0.28)
-        ..strokeWidth = 2.0
+        ..color = const Color(0xFF6366F1).withValues(alpha: 0.14)
+        ..strokeWidth = 1.8
         ..strokeCap = StrokeCap.round;
       canvas.drawPoints(ui.PointMode.points, starPoints, dotPaint);
     }
 
-    // 3. Cinematic Vignette Depth Falloff (warm lavender-blue perimeter fade)
+    // 3. Soft Perimeter Vignette
     final vignetteCenter = Offset(size.width * 0.5, size.height * 0.4);
     final vignetteRadius = (size.width * 0.75).clamp(500.0, 1400.0);
     final vignettePaint = Paint()
@@ -374,7 +386,7 @@ class _EyeCatchingMeshPainter extends CustomPainter {
         vignetteRadius,
         [
           Colors.transparent,
-          const Color(0xFFC7D2FE).withValues(alpha: 0.30),
+          const Color(0xFFE2E8F0).withValues(alpha: 0.28),
         ],
         const [0.55, 1.0],
       );
