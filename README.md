@@ -1,4 +1,4 @@
-# Jayajit Dutta — Senior Mobile & Flutter Engineer
+# Jayajit Dutta — Senior Android & Flutter Engineer | Mobile Tech Lead | GenAI & On-Device ML
 
 <div align="center">
 
@@ -8,13 +8,13 @@
 [![Android](https://img.shields.io/badge/Android-API_23+-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![iOS](https://img.shields.io/badge/iOS-15.0+-000000?style=for-the-badge&logo=apple&logoColor=white)](https://developer.apple.com/ios)
 [![macOS](https://img.shields.io/badge/macOS-12.0+-000000?style=for-the-badge&logo=apple&logoColor=white)](https://developer.apple.com/macos)
-[![Firebase](https://img.shields.io/badge/Firebase-SDK_12.19-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
-[![Tests Passing](https://img.shields.io/badge/Tests-39%2F39%20Passed-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](test/)
+[![Firebase](https://img.shields.io/badge/Firebase-Realtime_DB_%26_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Tests Passing](https://img.shields.io/badge/Tests-44%2F44%20Passed-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](test/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge)](LICENSE)
 
 <br/>
 
-**Principal Mobile Architect · Senior Android & Flutter Developer with 9+ Years Production Experience**
+**Senior Android & Flutter Engineer · Mobile Tech Lead · GenAI & On-Device ML · 9+ Years Production Experience**
 
 [🌐 Live Portfolio](https://jaydutta7.github.io/Portfolio/) • [💼 LinkedIn](https://www.linkedin.com/in/jayajit-dutta-7124b9125/) • [🐙 GitHub](https://github.com/JayDutta7) • [📄 Download Resume](assets/resume/Jayajit_Dutta_CV.pdf) • [📱 Download Android APK](assets/apk/JayajitDutta_Portfolio.apk)
 
@@ -24,30 +24,34 @@
 
 ## 📌 Executive Summary
 
-Senior Mobile Engineer and Mobile Architect with over **9 years** of commercial experience designing, scaling, and publishing mission-critical enterprise applications across native Android (Kotlin, Java) and cross-platform Flutter (Dart). 
+Results-driven **Senior Android & Flutter Engineer** with over **9 years** of hands-on experience designing, architecting, and deploying scalable Native Android (`Kotlin`, `Jetpack Compose`) and Cross-Platform (`Flutter`) applications across retail, logistics, healthcare, and B2B ecosystems — now bridging mobile engineering with **Generative AI** and **on-device ML**.
 
-Demonstrated track record leading engineering initiatives for industrial leaders such as **Shyam Steel Industries Ltd.**, building high-throughput logistics fleet management systems, geofenced retail CRMs, and direct-to-consumer commerce platforms serving millions of transactions and hundreds of thousands of active users.
+Proven track record modernizing legacy Java codebases, optimizing app runtime performance by up to **20%**, reducing crash rates by **20%**, and leading a **3-developer Agile/Scrum squad** at **Shyam Steel Industries Ltd.** Available to join immediately.
 
-- **Mobile Architecture**: Clean Architecture, MVVM, MVI, Layered Hexagonal, Feature-First Modularization.
-- **State Orchestration**: Riverpod, Flutter BLoC, StateNotifier, Kotlin Coroutines, StateFlow, LiveData.
-- **Hardware & Telemetry**: Background Location Telemetry, WorkManager, Foreground Services, Sensors & Accelerometer / Gyroscope integration, WebSockets, Bluetooth.
-- **Data Engineering**: Offline-first synchronization, Room DB, SQLite, Hive, Isar, Reactive Caching.
+- **Mobile Architecture**: Multi-Module Clean Architecture, MVVM, Unidirectional Data Flow (UDF), Material Design 3.
+- **State & DI**: Riverpod, BLoC, Provider, Coroutines, Flow, RxJava2, LiveData, Koin, Hilt.
+- **Generative AI & On-Device ML**: Gemini API, OpenAI API, Google ML Kit (OCR, Face Detection, Image Segmentation, Object Detection), Google Cloud Vision API, LiteRT (TFLite), MediaPipe Vision.
+- **Hardware & Native**: CameraX, Platform / Method Channels, NDK/JNI, Bluetooth / BLE, Foreground Services, Real-Time GPS & Location Services, ZXing Core (QR Generation & Sharing).
+- **Data Engineering**: Offline-first synchronization, Room DB, SQLite, Isar, sqflite, Firebase Realtime Database, Encrypted SharedPreferences.
 
 ---
 
 ## 🚀 Portfolio Showcase Highlights
 
-This repository contains the full production source code for the **official developer portfolio** of Jayajit Dutta. Engineered as a high-performance, single-codebase Flutter app running seamlessly across **Web, macOS, iOS, Android, Linux, and Windows**.
+This repository contains the full production source code for the **official developer portfolio** of Jayajit Dutta. Engineered as a high-performance, single-codebase Flutter app running across **Web, macOS, iOS, Android, Linux, and Windows**.
 
 ### 🌟 Distinctive Architecture & Engineering Features
 
-- **Multi-Platform Native Synchronization**: Complete native project integration with synchronized deployment targets (Android `minSdk 23`, iOS `15.0`, macOS `12.0`), hardened sandboxes, network/microphone entitlements, and automated CocoaPods dependency locks.
-- **Antigravity Interactive Tilt Engine**: Custom hardware sensor listener (`SensorsPlus`) utilizing device gyroscope & accelerometer physics with real-time dampening filters on mobile/tablet, seamlessly falling back to high-fidelity cursor tracking on desktop and web.
-- **Luminous Aurora Nebula Canvas**: Dual custom background shader system (`CustomPainter`) featuring an eye-catching daylight sky-gradient mode and a cyberpunk matrix grid with glowing orbital crosshairs for dark mode.
-- **Speech-to-Text Voice Assistant**: Built-in voice assistant modal capable of processing spoken natural language keywords to jump between project case studies, toggle visual modes, and trigger resume downloads.
+- **Dynamic GenAI & Mobile Toolkit**: Highlights **Generative AI & On-Device ML** as a full-width spotlight card above a balanced 6-card grid (`Languages & Native Android`, `Architecture & DI`, `Cross-Platform (Flutter)`, `Data & Storage`, `Networking & Hardware`, `Tools & Methodologies`), rendered dynamically from `ProfileData` across all locales.
+- **Dedicated Personal R&D Projects Section**: Showcases *SiInterview*, *Smart Doc Scanner*, *Odometer Scanner*, and *Personal Portfolio* in a balanced `2 × 2` desktop grid (cleanly stacked on mobile/tablet) with full `ProjectDetailsPage` breakdowns.
+- **Multi-Platform Native Synchronization**: Native project integration across Android (`minSdk 23`), iOS (`15.0`), macOS (`12.0`), Linux, and Web with synchronized assets (including synced fallback CV PDFs under `web/`).
+- **Antigravity Interactive Tilt Engine**: Custom hardware sensor listener (`SensorsPlus`) utilizing device gyroscope & accelerometer physics on mobile/tablet, falling back to cursor tracking on desktop and web.
+- **Editorial Pearl Light & Midnight Obsidian Dark Themes**: Dual custom canvas (`CustomPainter`) with automatic time-based switching (Light 7 AM–5 PM, Dark otherwise) and manual override.
+- **Speech-to-Text Voice Assistant**: Built-in voice assistant modal for jumping between sections, toggling themes, and downloading the resume.
 - **Realtime Presence & Visitor Telemetry**: Powered by Firebase Realtime Database with atomic increment transactions, environment isolation (`dev`, `uat`, `prod`), dynamic baseline calculation, and live counter badges.
-- **Multi-Language Internationalization**: Built-in support for English, Bengali (বাংলা), and Hindi (हिन्दी) with dynamic locale switching.
-- **Adaptive Responsive Design**: Tested and pixel-perfect across standard phone resolutions (320px, 375px, 414px), tablets (600px, 768px), laptops (1024px, 1280px), desktops (1440px, 1920px), and ultrawide 4K displays (2560px).
+- **Multi-Language Internationalization**: Built-in support for English, Bengali (বাংলা), and Hindi (हिन्दी) with dynamic locale switching and overflow-safe navbar rendering.
+- **Alternative Dark Bento UI Modules**: Also includes modular Linear/Vercel Dark Bento components under `lib/screens/`, `lib/sections/`, `lib/theme/`, and `lib/widgets/` covered by `test/linear_bento_portfolio_test.dart`.
+- **Adaptive Responsive Design**: Verified with zero overflow across 12 standard viewport sizes from `320×568` to `2560×1440`.
 
 ---
 
@@ -55,17 +59,26 @@ This repository contains the full production source code for the **official deve
 
 | Domain | Technologies & Frameworks |
 | :--- | :--- |
-| **Languages** | Kotlin, Dart, Java, Swift (Interop), C++ (JNI / CMake), SQL, HTML5, CSS3, JavaScript |
-| **Frameworks** | Flutter SDK (3.32+), Android SDK (API 23–36), Jetpack Compose, Android Architecture Components |
-| **State Management** | Riverpod 2.6+, BLoC, Provider, StateNotifier, StateFlow, SharedFlow, LiveData |
-| **Architecture** | Clean Architecture, MVVM, MVI, Repository Pattern, SOLID Principles, DI (Dagger Hilt, GetIt) |
-| **Networking & APIs** | Retrofit 2, Dio, OkHttp 4, WebSockets, gRPC, RESTful APIs, JSON Serialization |
-| **Persistence & Sync** | Room Database, SQLite, Hive, Isar, EncryptedSharedPreferences, Android DataStore |
-| **Cloud & Backend** | Firebase (Firestore, Realtime DB, Cloud Messaging FCM, Auth, Crashlytics, Remote Config) |
-| **Hardware / Native** | Background Services, Foreground Telemetry, Google Maps SDK, Geofencing, Sensors, Speech-to-Text |
-| **Testing & Quality** | Flutter Test, JUnit 5, Mockito, MockK, Robolectric, Integration Testing, LeakTracker |
-| **DevOps & Tooling** | GitHub Actions CI/CD, Gradle (Kotlin DSL), CocoaPods, CMake, Fastlane, Google Play Console |
+| **Languages** | Kotlin, Dart, Java |
+| **Android Development** | Jetpack Compose, Android SDK, Coroutines, Flow, CameraX, MVVM, Clean Architecture, Koin, Hilt, RxJava2, LiveData, Foreground Services, NDK/JNI |
+| **Cross-Platform (Flutter)** | Flutter, Riverpod, BLoC, Provider, Platform / Method Channels |
+| **Generative AI & On-Device ML** | Gemini API, OpenAI API, Google ML Kit (OCR, Face Detection, Image Segmentation, Object Detection), Google Cloud Vision API, LiteRT (TFLite), MediaPipe Vision, Speech-to-Text, Text-to-Speech |
+| **Data & Storage** | Room DB, SQLite, Isar, sqflite, Firebase Realtime Database, Encrypted SharedPreferences, Offline-First Data Sync |
+| **Networking, Hardware & Tools** | Retrofit, RESTful APIs, Firebase Cloud Messaging (FCM), Payment Gateways, ZXing Core (QR Generation & Sharing), Bluetooth / BLE, Real-Time GPS & Location Services, Git, GitHub, GitHub Actions, Bitbucket, Postman, Android Studio |
+| **Architecture & Methodologies** | Multi-Module Clean Architecture, Unidirectional Data Flow (UDF), Agile / Scrum, Material Design 3, CI/CD Pipelines |
 
+---
+
+## 🧪 Personal R&D Projects
+
+| Project | Status | Stack | Highlights |
+| :--- | :--- | :--- | :--- |
+| **SiInterview** | Personal R&D | `Flutter` · `Dart` · `Riverpod` · `Clean Architecture` · `Isar` · `Gemini API` · `LiteRT` · `MediaPipe` | AI-powered interview prep with deduplicated Gemini JSON quizzes, reactive Isar score analytics, live 1:1 voice/camera mock interviews (STT + barge-in TTS), and on-device face detection. |
+| **Smart Doc Scanner** | Active R&D | `Android SDK` · `CameraX` · `ML Kit` · `Cloud Vision API` · `Gemini API` · `LiteRT` · `ZXing Core` | Multi-tier OCR pipeline with CameraX image segmentation, object detection, LiteRT (TFLite) recognition, and ZXing QR generation/sharing. Actively building Bengali text recognition & searchable PDF export. |
+| **Odometer Scanner** | Training (`90%+` target) | `Android SDK` · `LiteRT (TFLite)` · `TRODO` · `Roboflow` · `X-AnyLabeling` · `Kaggle Notebook` | Real-world bike & car odometer scanner trained in Kaggle Notebooks on annotated TRODO & Roboflow datasets, exported to LiteRT (`.tflite`), bundled in Android assets, and invoked locally on-device. |
+| **Personal Portfolio** | Live · Ongoing | `Flutter` · `Dart` · `Riverpod` · `GitHub Pages` · `GitHub Actions` | Responsive multi-language portfolio web app deployed at [jaydutta7.github.io/Portfolio](https://jaydutta7.github.io/Portfolio/). |
+
+---
 
 ## 📂 Project Architecture & Directory Layout
 
@@ -73,41 +86,49 @@ This repository contains the full production source code for the **official deve
 portfolio/
 ├── .github/
 │   └── workflows/
-│       ├── deploy.yml            # Multi-env CI/CD: Automated deployment to GitHub Pages
-│       └── build-verify.yml       # PR validation: Flutter analyze & 39 widget/unit tests
-├── android/                      # Native Android project (minSdk 23, Kotlin DSL, JDK 17)
-├── ios/                          # Native iOS Runner (iOS 15.0+, CocoaPods, 27 pods integrated)
-├── macos/                        # Native macOS App (macOS 12.0+, sandboxed, network entitlements)
-├── linux/                        # Native Linux GTK+ 3.0 Runner (CMake, application ID configured)
-├── web/                          # PWA web scaffold, SEO tags, robots.txt, sitemap.xml
+│       └── deploy.yml                  # CI/CD: GitHub Pages deploy restricted strictly to main branch
+├── android/                            # Native Android project (minSdk 23, Kotlin DSL, JDK 17)
+├── ios/                                # Native iOS Runner (iOS 15.0+, CocoaPods)
+├── macos/                              # Native macOS App (macOS 12.0+, sandboxed, network entitlements)
+├── linux/                              # Native Linux GTK+ 3.0 Runner (CMake)
+├── web/                                # PWA web scaffold, SEO tags, robots.txt, sitemap.xml, synced fallback CV PDFs
 ├── assets/
-│   ├── apk/                      # Release APK distribution
-│   ├── images/                   # Project screenshots, company logos, profile assets
-│   └── resume/                   # Bundled CV PDF (cross-platform offline access)
+│   ├── apk/                            # Release APK distribution asset
+│   ├── images/                         # Project screenshots & profile assets
+│   └── resume/                         # Bundled 3-page CV PDF (single source of truth)
 ├── lib/
-│   ├── main.dart                 # Application entrypoint with environment configuration
+│   ├── main.dart                       # Application entrypoint (launches HomePage)
 │   ├── core/
-│   │   ├── config/               # Firebase & environment configuration (dev, uat, prod)
-│   │   ├── services/             # Firebase presence, audio, download services
-│   │   ├── theme/                # AppColors, light sky theme, dark cyber theme, typography
-│   │   ├── utils/                # Cross-platform resume download, visitor counter, responsive
-│   │   └── widgets/              # Antigravity physics wrapper, tilt card, glass container
+│   │   ├── config/                     # Firebase & environment configuration (dev, uat, prod)
+│   │   ├── services/                   # Firebase presence service
+│   │   ├── theme/                      # AppColors (Pearl Light & Midnight Obsidian Dark) & AppTheme
+│   │   ├── utils/                      # Cross-platform resume download, visitor counter, responsive helpers
+│   │   └── widgets/                    # Antigravity physics wrapper & tilt card
 │   ├── data/
-│   │   ├── models/               # Domain data models (Project, Experience, Skills, Education)
-│   │   ├── profile_data.dart     # Single source of truth for portfolio metadata
-│   │   └── repositories/         # Firestore profile & presence repositories
-│   └── presentation/
-│       ├── pages/                # HomePage, ProjectDetailsPage
-│       ├── viewmodels/           # LocaleViewModel, ThemeViewModel
-│       └── widgets/
-│           ├── common/           # MeshBackground, VoiceAssistantSheet, NavBar, ScrollNav
-│           └── sections/         # HeroSection, About, Skills, Projects, Experience, Education
+│   │   ├── profile_data.dart           # Single source of truth (EN/BN/HI skills, 9 enterprise + 4 personal projects)
+│   │   ├── seed_firestore.dart         # Optional Firestore seeding script
+│   │   └── repositories/               # Static & Firestore profile repositories
+│   ├── domain/
+│   │   ├── models/                     # Profile, Project (shyamSteel, clientSolutions, personal), SkillCategory, etc.
+│   │   └── repositories/               # ProfileRepository interface
+│   ├── presentation/
+│   │   ├── pages/                      # HomePage, ProjectDetailsPage
+│   │   ├── viewmodels/                 # LocaleViewModel, ThemeViewModel, ProfileViewModel
+│   │   └── widgets/
+│   │       ├── common/                 # MeshBackground, GlassContainer, VoiceAssistantSheet, NavBar
+│   │       └── sections/               # Hero, Stats, Experience, Projects, PersonalProjects, Architecture, Skills, Setup, About, Education, Contact, Footer
+│   ├── screens/                        # PortfolioHomeScreen (Dark Bento alternative screen)
+│   ├── sections/                       # BentoHero, ProjectsArchitecture, PersonalProjects, CareerTimeline
+│   ├── theme/                          # Dark Bento design tokens
+│   └── widgets/                        # FloatingNavBar, HoverBentoCard
 └── test/
-    ├── app_environment_test.dart # Multi-environment config & isolation tests
-    ├── education_section_test.dart # Milestone filtering tests
-    ├── hero_mobile_tap_test.dart # Mobile tap & orbital avatar tests
-    ├── responsive_overflow_test.dart # Zero-overflow validation across 13 device resolutions
-    └── scroll_nav_test.dart      # Dynamic scroll navigation & auto-hide tests
+    ├── app_environment_test.dart       # Multi-environment config & isolation tests
+    ├── education_section_test.dart     # Milestone filtering tests
+    ├── hero_avatar_test.dart           # Avatar tilt, orbit badges & ripple tests
+    ├── linear_bento_portfolio_test.dart # Dark Bento UI & Personal R&D Projects tests
+    ├── responsive_test.dart            # Zero-overflow validation across 12 device viewports
+    ├── scroll_nav_test.dart            # Dynamic scroll navigation & content checks
+    └── widget_test.dart                # Core HomePage, skills, and Personal R&D Projects tests
 ```
 
 ---
@@ -132,7 +153,7 @@ portfolio/
    ```
 
 2. **Configure environment keys**:
-   Copy the example environment template and supply your Firebase credentials:
+   Copy the example environment template and supply your Firebase credentials (optional — the app gracefully falls back to `ProfileData` when Firebase credentials are not configured):
    ```bash
    cp .env.example .env
    ```
@@ -162,7 +183,7 @@ portfolio/
 
 ---
 
-## 🔨 Platform Build Commands
+## 🔨 Platform Build & Deployment
 
 ```bash
 # Web Production Bundle
@@ -184,25 +205,28 @@ flutter build ios --release --no-codesign --dart-define-from-file=.env
 flutter build linux --release --dart-define-from-file=.env
 ```
 
+### CI/CD Branch Policy
+- [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) triggers on push **only from `main`** (not `uat` or `dev`), and the `deploy` job additionally guards with `if: github.ref_name == 'main'` so only `main` deploys live to GitHub Pages.
+- If Cloud Firestore holds live profile overrides in production, run `dart run lib/data/seed_firestore.dart` with your `.env` credentials after updating `ProfileData`.
+
 ---
 
 ## 🧪 Quality Assurance & Testing
 
-The project maintains rigorous code health standards:
-
 ```bash
-# Run static code analysis (0 warnings / 0 lints)
+# Run static code analysis (0 issues)
 flutter analyze
 
-# Run complete automated test suite (39 tests)
+# Run complete automated test suite (44 tests)
 flutter test
 ```
 
 ### Verified Test Suites:
-- **Responsive Layout Verification**: Zero pixel overflows confirmed across 13 standard viewport sizes (`320x568` to `2560x1440`).
-- **Dynamic Scroll Pill Navigation**: Asserts auto-hiding when idle at the top of the page, appearing upon scroll delta, and hover persistence.
-- **Environment Isolation**: Ensures `dev`, `uat`, and `prod` Firebase paths and configurations remain partitioned.
-- **Localization Consistency**: Asserts all profile copy aligns across English, Bengali, and Hindi.
+- **Responsive Layout Verification**: Zero pixel overflows confirmed across 12 standard viewport sizes (`320×568` to `2560×1440`) for both `HomePage` and `ProjectDetailsPage`.
+- **Toolkit & Personal R&D Coverage**: Verifies the `Generative AI & On-Device ML` spotlight, `Gemini API`, and all 4 Personal R&D Projects (*SiInterview*, *Smart Doc Scanner*, *Odometer Scanner*, *Personal Portfolio*) render on both `HomePage` and `PortfolioHomeScreen`.
+- **Dynamic Scroll Pill Navigation**: Asserts auto-hiding at the top of the page and visibility upon scroll.
+- **Environment Isolation**: Ensures `dev`, `uat`, and `prod` Firebase paths and badges remain isolated.
+- **Localization**: Full `en` / `bn` / `hi` switching with overflow-safe navigation.
 
 ---
 
