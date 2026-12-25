@@ -25,16 +25,20 @@ class ProjectsSection extends StatefulWidget {
 class _ProjectsSectionState extends State<ProjectsSection> {
   ProjectFilterType _activeFilter = ProjectFilterType.all;
 
+  List<Project> get _enterpriseProjects => widget.profile.projects
+      .where((p) => p.category != ProjectCategory.personal)
+      .toList();
+
   List<Project> get _filteredProjects {
     switch (_activeFilter) {
       case ProjectFilterType.all:
-        return widget.profile.projects;
+        return _enterpriseProjects;
       case ProjectFilterType.shyamSteel:
-        return widget.profile.projects
+        return _enterpriseProjects
             .where((p) => p.category == ProjectCategory.shyamSteel)
             .toList();
       case ProjectFilterType.clientSolutions:
-        return widget.profile.projects
+        return _enterpriseProjects
             .where((p) => p.category == ProjectCategory.clientSolutions)
             .toList();
     }
@@ -42,13 +46,13 @@ class _ProjectsSectionState extends State<ProjectsSection> {
 
   @override
   Widget build(BuildContext context) {
-    final shyamCount = widget.profile.projects
+    final shyamCount = _enterpriseProjects
         .where((p) => p.category == ProjectCategory.shyamSteel)
         .length;
-    final clientCount = widget.profile.projects
+    final clientCount = _enterpriseProjects
         .where((p) => p.category == ProjectCategory.clientSolutions)
         .length;
-    final totalCount = widget.profile.projects.length;
+    final totalCount = _enterpriseProjects.length;
 
     return SelectionArea(
       child: SectionWrapper(
@@ -165,6 +169,12 @@ class _FilterTabButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final effectiveAccent = !isDark && accentColor == AppColors.androidGreen
+        ? const Color(0xFF15803D)
+        : (!isDark && accentColor == AppColors.flutterBlue
+            ? const Color(0xFF0284C7)
+            : accentColor);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
@@ -173,12 +183,12 @@ class _FilterTabButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected
-              ? accentColor.withValues(alpha: 0.18)
+              ? effectiveAccent.withValues(alpha: isDark ? 0.18 : 0.12)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: isSelected
-                ? accentColor.withValues(alpha: 0.6)
+                ? effectiveAccent.withValues(alpha: 0.6)
                 : Colors.transparent,
             width: 1.5,
           ),
@@ -188,7 +198,7 @@ class _FilterTabButton extends StatelessWidget {
           style: GoogleFonts.jetBrainsMono(
             fontSize: 11.5,
             fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-            color: isSelected ? accentColor : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+            color: isSelected ? effectiveAccent : theme.colorScheme.onSurface.withValues(alpha: 0.68),
             letterSpacing: 0.5,
           ),
         ),

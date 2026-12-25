@@ -22,6 +22,7 @@ import '../widgets/sections/education_section.dart';
 import '../widgets/sections/experience_section.dart';
 import '../widgets/sections/footer_section.dart';
 import '../widgets/sections/hero_section.dart';
+import '../widgets/sections/personal_projects_section.dart';
 import '../widgets/sections/projects_section.dart';
 import '../widgets/sections/skills_section.dart';
 import '../widgets/sections/setup_section.dart';
@@ -42,6 +43,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   final _architectureKey = GlobalKey();
   final _experienceKey = GlobalKey();
   final _projectsKey = GlobalKey();
+  final _personalProjectsKey = GlobalKey();
   final _educationKey = GlobalKey();
   final _contactKey = GlobalKey();
   bool _isStartupLoadingDone = false;
@@ -390,6 +392,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     StatsSection(profile: profile),
                     ExperienceSection(profile: profile, sectionKey: _experienceKey),
                     ProjectsSection(profile: profile, sectionKey: _projectsKey),
+                    PersonalProjectsSection(profile: profile, sectionKey: _personalProjectsKey),
                     ArchitectureSection(profile: profile, sectionKey: _architectureKey),
                     SkillsSection(profile: profile, sectionKey: _skillsKey),
                     const SetupSection(),
@@ -403,8 +406,8 @@ class _HomePageState extends ConsumerState<HomePage> {
             ),
           ),
 
-          // Floating environment badge for DEV / UAT builds
-          if (!AppEnvironment.isProd)
+          // Floating environment badge for DEV builds only
+          if (AppEnvironment.isDev)
             const EnvironmentBadge(),
 
           // Starting Loading Animation (Fade In -> Fade Out)

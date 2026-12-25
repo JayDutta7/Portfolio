@@ -36,7 +36,7 @@ class SiteFooter extends StatelessWidget {
                 const _VisitorCountBadge(),
                 Flexible(
                   child: Text(
-                    '© $year • Build with flutter (Avialable for Android , Ios , Web ,Desktop )',
+                    '© $year • Built with Flutter (Available for Android, iOS, Web, Desktop)',
                     textAlign: TextAlign.end,
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w700,
@@ -57,7 +57,7 @@ class SiteFooter extends StatelessWidget {
                 const _VisitorCountBadge(),
                 const SizedBox(height: 16),
                 Text(
-                  '© $year • Build with flutter (Avialable for Android , Ios , Web ,Desktop )',
+                  '© $year • Built with Flutter (Available for Android, iOS, Web, Desktop)',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.labelSmall?.copyWith(
                     fontWeight: FontWeight.w700,

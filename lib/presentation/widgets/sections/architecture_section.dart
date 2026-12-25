@@ -80,13 +80,13 @@ class _ArchitectureStackVisualizer extends StatelessWidget {
         _StackArrow(),
         const _StackNode(
           title: 'PRESENTATION / STATE LAYER',
-          sub: 'ViewModel / LiveData / StateFlow / BLoC',
+          sub: 'ViewModel / LiveData / Flow / Riverpod / BLoC',
           color: AppColors.secondary,
         ),
         _StackArrow(),
         const _StackNode(
           title: 'DOMAIN / BUSINESS LOGIC',
-          sub: 'Clean Architecture UseCases & Entities',
+          sub: 'Multi-Module Clean Architecture & UDF',
           color: AppColors.accent,
         ),
         _StackArrow(),
@@ -101,8 +101,8 @@ class _ArchitectureStackVisualizer extends StatelessWidget {
                   expand: isWide,
                   flex: 1,
                   child: const _StackNode(
-                    title: 'REMOTE API DATA SOURCE',
-                    sub: 'Retrofit / Dio / REST APIs',
+                    title: 'REMOTE API & AI SOURCES',
+                    sub: 'Retrofit / RESTful APIs / Gemini & Cloud Vision',
                     color: AppColors.emerald,
                   ),
                 ),
@@ -111,8 +111,8 @@ class _ArchitectureStackVisualizer extends StatelessWidget {
                   expand: isWide,
                   flex: 1,
                   child: const _StackNode(
-                    title: 'LOCAL CACHE DATA SOURCE',
-                    sub: 'Room DB / SQLite / ObjectBox',
+                    title: 'LOCAL CACHE & ON-DEVICE ML',
+                    sub: 'Room DB / Isar / SQLite / LiteRT & ML Kit',
                     color: AppColors.amber,
                   ),
                 ),
@@ -218,7 +218,7 @@ class _EcosystemBattle extends StatelessWidget {
           child: const _EcosystemCardRich(
             title: 'NATIVE ANDROID',
             subtitle: 'High-performance Kotlin & Jetpack Compose',
-            items: ['Kotlin', 'Jetpack Compose', 'Coroutines & Flow', 'Clean Architecture', 'Hilt / Koin', 'Room DB', 'WorkManager', 'CameraX'],
+            items: ['Kotlin', 'Jetpack Compose', 'CameraX', 'Coroutines & Flow', 'MVVM', 'Clean Architecture', 'Hilt / Koin', 'RxJava2', 'LiveData', 'Room DB', 'ML Kit / LiteRT', 'ZXing Core', 'Foreground Services', 'NDK / JNI'],
             color: AppColors.androidGreen,
             icon: Icons.android_rounded,
           ),
@@ -230,7 +230,7 @@ class _EcosystemBattle extends StatelessWidget {
           child: const _EcosystemCardRich(
             title: 'FLUTTER MULTI-PLATFORM',
             subtitle: 'Cross-platform Android & iOS execution',
-            items: ['Dart', 'Riverpod', 'Provider', 'MVVM', 'Dio / REST APIs', 'ObjectBox', 'sqflite', 'Firebase Push'],
+            items: ['Dart', 'Riverpod', 'BLoC', 'Provider', 'MVVM', 'Method Channels', 'Isar', 'Gemini API', 'RESTful APIs', 'sqflite', 'Firebase RTDB & FCM'],
             color: AppColors.flutterBlue,
             icon: Icons.flutter_dash_rounded,
           ),

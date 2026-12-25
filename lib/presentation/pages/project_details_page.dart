@@ -37,8 +37,30 @@ class ProjectDetailsPage extends StatelessWidget {
     final isMobile = width < 640;
     final isCompact = width < 380;
 
-    final isShyamSteel = project.category == ProjectCategory.shyamSteel ||
-        project.company.toLowerCase().contains('shyam steel');
+    final isPersonal = project.category == ProjectCategory.personal;
+    final isShyamSteel = !isPersonal &&
+        (project.category == ProjectCategory.shyamSteel ||
+            project.company.toLowerCase().contains('shyam steel'));
+    final badgeColor = isPersonal
+        ? const Color(0xFFA855F7)
+        : (isShyamSteel ? const Color(0xFFF59E0B) : accentColor);
+    final badgeTextColor = isPersonal
+        ? (isDark ? const Color(0xFFC084FC) : const Color(0xFF7E22CE))
+        : (isShyamSteel
+            ? (isDark ? const Color(0xFFF59E0B) : const Color(0xFFB45309))
+            : (isDark
+                ? accentColor
+                : (isFlutter ? const Color(0xFF0284C7) : const Color(0xFF15803D))));
+    final badgeBorderColor = isPersonal
+        ? (isDark ? const Color(0xFFA855F7) : const Color(0xFF9333EA))
+        : (isShyamSteel
+            ? (isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706))
+            : (isDark
+                ? accentColor
+                : (isFlutter ? const Color(0xFF0284C7) : const Color(0xFF15803D))));
+    final badgeLabel = isPersonal
+        ? 'PERSONAL R&D PROJECT'
+        : (isShyamSteel ? 'SHYAM STEEL ENTERPRISE' : 'CLIENT SOLUTION');
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -80,24 +102,18 @@ class ProjectDetailsPage extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
-                              color: isShyamSteel
-                                  ? const Color(0xFFF59E0B).withValues(alpha: isDark ? 0.25 : 0.15)
-                                  : accentColor.withValues(alpha: isDark ? 0.25 : 0.15),
+                              color: badgeColor.withValues(alpha: isDark ? 0.25 : 0.15),
                               borderRadius: BorderRadius.circular(4),
                               border: Border.all(
-                                color: isShyamSteel
-                                    ? (isDark ? const Color(0xFFF59E0B) : const Color(0xFFD97706))
-                                    : (isDark ? accentColor : (isFlutter ? const Color(0xFF0284C7) : const Color(0xFF15803D))),
+                                color: badgeBorderColor,
                               ),
                             ),
                             child: Text(
-                              isShyamSteel ? 'SHYAM STEEL ENTERPRISE' : 'CLIENT SOLUTION',
+                              badgeLabel,
                               style: GoogleFonts.jetBrainsMono(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
-                                color: isShyamSteel
-                                    ? (isDark ? const Color(0xFFF59E0B) : const Color(0xFFB45309))
-                                    : (isDark ? accentColor : (isFlutter ? const Color(0xFF0284C7) : const Color(0xFF15803D))),
+                                color: badgeTextColor,
                                 letterSpacing: 0.8,
                               ),
                             ),

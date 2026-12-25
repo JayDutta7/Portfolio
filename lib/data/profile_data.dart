@@ -26,36 +26,75 @@ class ProfileData {
     }
   }
 
-  // 13 Verified Enterprise & Client Projects with Case Study Architecture
+  // 9 Verified Enterprise & Client Projects + 4 Personal R&D Projects synced with Jayajit_Dutta_CV.pdf
   static const List<Project> _verifiedProjects = [
-    // 1. Shyam Steel - Ghareka Consumer App
+    // 1. Shyam Steel - Ghareka PMT
+    Project(
+      title: 'Ghareka PMT',
+      period: '2025 – Present',
+      company: 'Shyam Steel Industries Ltd.',
+      category: ProjectCategory.shyamSteel,
+      stackSummary: 'Native Android · Kotlin · Jetpack Compose · MVVM · Room · Retrofit',
+      techStack: [
+        'Android SDK',
+        'Kotlin',
+        'Jetpack Compose',
+        'MVVM',
+        'Room DB',
+        'Retrofit',
+        'Coroutines & Flow',
+        'Background GPS',
+      ],
+      overview:
+          'Enterprise field CRM for project site check-ins, automated check-outs, continuous background GPS tracking, and daily attendance synchronization (pmt.ghareka.com).',
+      myRole:
+          'Native Android Developer owning Jetpack Compose UI development, MVVM architecture, offline-first Room persistence, and continuous background GPS/attendance synchronization.',
+      problemScope:
+          'Field teams managing active construction project sites needed a reliable native Android CRM to record site check-ins, automate check-outs, track field movement continuously via GPS, and keep daily attendance synchronized across intermittent network conditions.',
+      technicalArchitecture:
+          'Modern Native Android architecture built with Kotlin, Jetpack Compose, and MVVM. Uses Room DB for reliable local persistence, Retrofit for RESTful API communication, and background location tracking pipelines for continuous GPS telemetry and attendance synchronization.',
+      hardChallenges:
+          'Maintaining dependable continuous background GPS tracking, automated check-out triggers, and daily attendance sync without disrupting field usability or losing pending site logs across low-connectivity project sites.',
+      quantifiableImpact:
+          'Delivered live web and mobile field CRM operations (pmt.ghareka.com), streamlining site check-ins, automated check-outs, and daily attendance synchronization for enterprise field teams.',
+      platforms: ['Android'],
+      screenshotUrl: 'assets/images/ghareka_pmt.jpeg',
+      links: [
+        ProjectLink(
+          label: 'pmt.ghareka.com',
+          url: 'https://pmt.ghareka.com',
+          type: ProjectLinkType.web,
+        ),
+      ],
+    ),
+
+    // 2. Shyam Steel - Ghareka Consumer App
     Project(
       title: 'Ghareka Consumer App',
       period: '2025 – Present',
       company: 'Shyam Steel Industries Ltd.',
       category: ProjectCategory.shyamSteel,
-      stackSummary: 'Flutter · Dart · Riverpod · Clean Architecture · REST APIs · Firebase',
+      stackSummary: 'Flutter · Dart · Riverpod · MVVM · REST APIs · Firebase',
       techStack: [
         'Flutter',
         'Dart',
         'Riverpod',
-        'Clean Architecture',
-        'Estimation Engine',
+        'MVVM',
         'REST APIs',
-        'Firebase FCM',
+        'Firebase',
       ],
       overview:
-          'Direct-to-consumer construction procurement application written in Flutter using Riverpod, featuring dynamic structural material estimators, milestone tracking, and direct order fulfillment.',
+          'End-to-end cross-platform home construction tracking mobile app providing real-time progress updates and milestone timelines for homeowners on Google Play Store and Apple App Store.',
       myRole:
-          'Lead Flutter Developer responsible for Flutter client architecture, Riverpod state orchestration, and material estimation algorithm.',
+          'Flutter Developer responsible for cross-platform Android & iOS development, Riverpod state management, MVVM architecture, REST API integration, and Firebase services.',
       problemScope:
-          'Homeowners face opacity and high price variance when sourcing raw construction materials. The product required an intuitive mobile experience capable of calculating accurate structural reinforcement bar quantities based on floor plans while enabling direct-to-consumer order fulfillment.',
+          'Homeowners lacked clear, real-time visibility into construction stages and project timelines. The product needed a responsive cross-platform mobile experience delivering timely progress updates and structured milestone tracking.',
       technicalArchitecture:
-          'Written in Flutter using Riverpod state management and Clean Architecture. Implemented an algorithmic material estimation engine that computes load-bearing steel requirements with zero UI thread jank, paired with resilient Dio interceptors and Firebase cloud messaging.',
+          'Cross-platform Flutter application using Dart, Riverpod state management, and MVVM architecture. Connected to backend services through REST APIs with Firebase integration for real-time updates and notifications across Android and iOS.',
       hardChallenges:
-          'Executing complex geometric material calculations concurrently without dropping frames on budget Android devices. Solved by offloading heavy bar-bending mathematical matrix operations to Dart background Isolates, maintaining a sustained 60 FPS.',
+          'Keeping milestone timelines and real-time construction progress states consistent across Android and iOS while presenting complex multi-stage project updates through a clean, intuitive homeowner interface.',
       quantifiableImpact:
-          'Reduced customer pre-sales inquiries by 40% and increased direct-to-consumer material bookings by 35% within the first two quarters.',
+          'Published and actively maintained on both Google Play Store and Apple App Store, giving homeowners real-time construction progress visibility and milestone tracking from a single Flutter codebase.',
       platforms: ['Android', 'iOS'],
       screenshotUrl: 'assets/images/ghareka.jpeg',
       links: [
@@ -72,157 +111,34 @@ class ProfileData {
       ],
     ),
 
-    // 2. Shyam Steel - Ghareka PMT
+    // 3. Shyam Steel - Pariwar App
     Project(
-      title: 'Ghareka PMT',
-      period: '2025 – Present',
-      company: 'Shyam Steel Industries Ltd.',
-      category: ProjectCategory.shyamSteel,
-      stackSummary: 'Native Android · Kotlin · Jetpack Compose · Clean Arch · Room · WorkManager',
-      techStack: [
-        'Android SDK',
-        'Kotlin',
-        'Jetpack Compose',
-        'Clean Architecture',
-        'Room DB',
-        'Coroutines/Flow',
-        'WorkManager',
-        'Retrofit',
-      ],
-      overview:
-          'Enterprise field project management tool for civil site engineers, featuring offline inspection logs, automated GPS site check-ins, and photographic milestone validations.',
-      myRole:
-          'Principal Native Android Architect owning 100% Jetpack Compose UI architecture, offline-first Room data persistence, and background sync pipelines.',
-      problemScope:
-          'Construction sites operate in high-interference or zero-connectivity cellular dead zones. Site supervisors needed an infallible mobile tool to capture complex engineering inspection logs, safety audits, and photo evidence without losing data during connectivity loss.',
-      technicalArchitecture:
-          'Single-Activity architecture built with declarative Jetpack Compose and MVI/MVVM. Room SQLite database serves as the single source of truth (SSOT). Background synchronization is managed via Android Jetpack WorkManager with exponential backoff and battery/network constraints.',
-      hardChallenges:
-          'Eliminating concurrent write race conditions and memory leaks when capturing 10+ high-resolution site progress photos in low-RAM field devices. Solved via scoped Coroutines, asynchronous bitmap compression, and multi-table atomic Room transactions.',
-      quantifiableImpact:
-          '100% elimination of paper inspection logs, zero data loss reports across 500+ active enterprise project sites, and 25% faster site clearance turnaround.',
-      platforms: ['Android'],
-      screenshotUrl: 'assets/images/ghareka_pmt.jpeg',
-      links: [
-        ProjectLink(
-          label: 'pmt.ghareka.com',
-          url: 'https://pmt.ghareka.com',
-          type: ProjectLinkType.web,
-        ),
-      ],
-    ),
-
-    // 3. Shyam Steel - Retail CRM
-    Project(
-      title: 'Retail CRM',
-      period: '2021 – 2024',
-      company: 'Shyam Steel Industries Ltd.',
-      category: ProjectCategory.shyamSteel,
-      stackSummary: 'Native Android · Kotlin · MVVM · Clean Arch · Room · WorkManager · Background GPS',
-      techStack: [
-        'Android SDK',
-        'Kotlin',
-        'MVVM',
-        'Clean Architecture',
-        'Room DB',
-        'WorkManager',
-        'RxJava',
-        'Coroutines',
-        'Foreground Services',
-        'FusedLocationProvider',
-      ],
-      overview:
-          'Full-scale retail field sales force automation app featuring offline data caching & synchronization, dealer check-ins, and battery-optimized GPS workflow automation.',
-      myRole:
-          'Lead Android Developer responsible for offline-first sync architecture, geo-fenced visit validation, and battery-optimized background route telemetry.',
-      problemScope:
-          'A distributed sales force of hundreds of field executives required automated verification of physical dealer visits and real-time order bookings across rural retail corridors with patchy network coverage.',
-      technicalArchitecture:
-          'Tiered Clean Architecture leveraging Room DB, Kotlin Coroutines, and RxJava event streaming. Designed an adaptive background geolocation service that shifts GPS polling frequency based on accelerometer activity and geofence proximity.',
-      hardChallenges:
-          'Preventing aggressive OEM battery-killing algorithms (Xiaomi, Samsung, Oppo) from terminating background location tracking while keeping 8-hour shift battery drain under 4%. Solved via high-priority Foreground Services with persistent notification channels and batch sensor buffering.',
-      quantifiableImpact:
-          'Boosted daily dealer visit compliance by 45%, reduced battery consumption by 38% compared to legacy tracking, and processed over ₹100M+ in quarterly dealer orders.',
-      platforms: ['Android'],
-      screenshotUrl: 'assets/images/crm.jpeg',
-    ),
-
-    // 4. Shyam Steel - Buildistan
-    Project(
-      title: 'Buildistan',
-      period: '2023 – Present',
-      company: 'Shyam Steel Industries Ltd.',
-      category: ProjectCategory.shyamSteel,
-      stackSummary: 'Flutter · Dart · BLoC · Clean Architecture · Multi-Vendor Cart · Easebuzz Gateway',
-      techStack: [
-        'Flutter',
-        'Dart',
-        'BLoC',
-        'Clean Architecture',
-        'Multi-Vendor Cart',
-        'Easebuzz Payment Gateway',
-        'REST APIs',
-        'Dio',
-        'B2B Marketplace',
-      ],
-      overview:
-          'High-throughput B2B building materials procurement marketplace connecting bulk contractors, suppliers, and distributors with dynamic multi-vendor cart management and secure Easebuzz payment gateway processing.',
-      myRole:
-          'Senior Flutter Engineer leading cross-platform client development, multi-vendor cart state machines, Easebuzz payment checkout flows, and real-time trade quotation workflows.',
-      problemScope:
-          'B2B building procurement entails complex purchasing rules: tiered volume pricing, split distributor shipments, credit limit approvals, instant GST invoices, and secure digital payments that standard e-commerce architectures cannot support.',
-      technicalArchitecture:
-          'Clean Architecture with BLoC (Business Logic Component) pattern. Integrated Easebuzz payment gateway with secure server-to-server webhook reconciliation and cryptographic payment hash verification. Event-driven multi-vendor cart state machine with optimistic UI reconciliation, persistent local cart caching via SQLite, and robust Dio network interceptors with token auto-refresh.',
-      hardChallenges:
-          'Handling atomic state updates across complex multi-vendor order splits with distinct delivery lead-times, while managing asynchronous Easebuzz payment gateway callbacks, webhook retries, and transaction settlement without double-charge risk or state drift. Solved with immutable event-driven BLoC state streams and sequential event transformers.',
-      quantifiableImpact:
-          '5K+ downloads, 99.9% crash-free sessions across Android and iOS, and processing over 1,500 daily bulk B2B construction material RFQs and digital transactions via Easebuzz.',
-      platforms: ['Android', 'iOS'],
-      screenshotUrl: 'assets/images/buildistan.jpeg',
-      links: [
-        ProjectLink(
-          label: 'Play Store',
-          url: 'https://play.google.com/store/apps/details?id=com.buildistan.b2b',
-          type: ProjectLinkType.playStore,
-        ),
-        ProjectLink(
-          label: 'App Store',
-          url: 'https://apps.apple.com/app/id6472875216',
-          type: ProjectLinkType.appStore,
-        ),
-      ],
-    ),
-
-    // 5. Shyam Steel - Pariwar
-    Project(
-      title: 'Pariwar',
+      title: 'Pariwar App',
       period: '2024 – 2025',
       company: 'Shyam Steel Industries Ltd.',
       category: ProjectCategory.shyamSteel,
-      stackSummary: 'Flutter · Dart · Riverpod · Barcode & QR Scanner · ML Kit · HMAC Fraud Engine',
+      stackSummary: 'Flutter · Dart · Riverpod · MVVM · REST APIs · Firebase Push Notifications',
       techStack: [
         'Flutter',
         'Dart',
         'Riverpod',
+        'MVVM',
+        'REST APIs',
+        'Firebase Push Notifications',
         'Barcode & QR Scanning',
-        'CameraX / ML Kit',
-        'Method Channels',
-        'HMAC Cryptography',
-        'Offline Ledger',
-        'Firebase Push',
       ],
       overview:
-          'Trade partner loyalty rewards application written in Flutter using Riverpod, featuring high-speed industrial barcode & QR coupon scanning on steel bundles, cryptographic fraud prevention, and instant reward redemption.',
+          'Multi-tier distributor and dealer collaboration app written in Flutter with Riverpod, enabling live inventory management, order placement, loyalty reward point tracking, and barcode & QR coupon scanning on Play Store and App Store.',
       myRole:
-          'Senior Flutter Engineer delivering the partner engagement client using Riverpod, barcode & QR coupon scanning, and cryptographic fraud detection engine.',
+          'Flutter Developer delivering cross-platform distributor and dealer workflows with Riverpod state management, MVVM architecture, REST API integrations, push notifications, and barcode & QR reward scanning.',
       problemScope:
-          'Fabricators, masons, and trade partners scan 1D barcodes and 2D QR coupons printed on industrial steel bundles in outdoor stockyards. The app required millisecond barcode/QR scan recognition under glare, poor lighting, and dirty labels, while preventing coupon replay attacks.',
+          'Distributors, dealers, and trade partners across multiple tiers needed a unified mobile platform to monitor live inventory, place orders smoothly, track loyalty reward points, and redeem product coupons reliably.',
       technicalArchitecture:
-          'Written in Flutter using Riverpod state management. Integrated Google ML Kit Barcode Scanning API with hardware-accelerated autofocus, HMAC-SHA256 signature verification on coupons, and an offline-first transactional ledger.',
+          'Built with Flutter and Dart following MVVM architecture and Riverpod state management. Integrates REST APIs for inventory, order, and loyalty workflows, Firebase Push Notifications for real-time updates, and barcode & QR scanning for trade partner reward participation.',
       hardChallenges:
-          'Mitigating counterfeit coupon injection and replay attacks in remote yards without internet connectivity. Solved by storing encrypted rolling nonces in SQLCipher and verifying cryptographic barcode hashes locally before queueing atomic sync.',
+          'Coordinating multi-tier distributor and dealer workflows, live inventory state updates, order placements, and barcode & QR coupon scanning seamlessly across Android and iOS devices.',
       quantifiableImpact:
-          'Achieved a 4.5★ rating with 5K+ downloads, 100,000+ barcodes and QR coupons scanned monthly with 0 fraud incidents, and reduced scanning latency from 1.8s to 120ms.',
+          'Achieved a 4.5★ rating with 5K+ downloads across Google Play Store and Apple App Store, streamlining live inventory tracking, order placement, and loyalty reward engagement.',
       platforms: ['Android', 'iOS'],
       screenshotUrl: 'assets/images/pariwar.webp',
       links: [
@@ -239,37 +155,110 @@ class ProfileData {
       ],
     ),
 
-    // 6. Nat IT Solved - Captain Logistics
+    // 4. Shyam Steel - Buildistan
     Project(
-      title: 'Captain Logistics',
-      period: '2017 – 2018',
-      company: 'Nat IT Solved Pvt. Ltd.',
-      category: ProjectCategory.clientSolutions,
-      stackSummary: 'Native Android · Kotlin · MVVM · LiveData · WebSockets · Google Maps SDK · Foreground Telemetry',
+      title: 'Buildistan',
+      period: '2023 – Present',
+      company: 'Shyam Steel Industries Ltd.',
+      category: ProjectCategory.shyamSteel,
+      stackSummary: 'Flutter · Dart · BLoC · REST APIs · Firebase Push · sqflite · Easebuzz Payment Gateway',
       techStack: [
-        'Native Android',
-        'Kotlin',
-        'MVVM',
-        'LiveData',
-        'WebSockets',
-        'Google Maps SDK',
-        'FusedLocationProvider',
-        'Foreground Services',
-        'Coroutines & Flow',
-        'Room DB',
+        'Flutter',
+        'Dart',
+        'BLoC',
+        'REST APIs',
+        'Firebase Push Notifications',
+        'sqflite',
+        'Easebuzz Payment Gateway',
+        'Clean Architecture',
       ],
       overview:
-          'Enterprise fleet logistics and supply chain Android application enabling live WebSocket GPS telemetry, automated driver dispatch, and real-time route tracking.',
+          'B2B procurement marketplace connecting buyers and sellers for streamlined trade management across Android and iOS, backed by BLoC architecture, local sqflite persistence, push notifications, and Easebuzz payment integration.',
       myRole:
-          'Lead Android Developer architecting the real-time WebSocket telemetry pipeline, MVVM state flows with LiveData, custom Google Maps overlay rendering, and driver dispatch UX.',
+          'Flutter Developer building cross-platform buyer and seller marketplace workflows, BLoC state management, REST API integrations, sqflite local storage, and Easebuzz payment gateway checkout.',
       problemScope:
-          'Commercial fleet operators required sub-second vehicle telemetry tracking, geo-fenced arrival notifications, and live traffic turn-by-turn routing for delivery drivers concurrently in challenging connectivity environments.',
+          'B2B construction buyers and sellers needed a streamlined mobile marketplace to manage product procurement, trade communication, order state updates, local cart persistence, and secure digital payments across Android and iOS.',
       technicalArchitecture:
-          'Clean Architecture and MVVM pattern utilizing LiveData for lifecycle-safe reactive UI updates. High-throughput WebSocket streams combined with an Android Foreground Service gathering continuous GPS breadcrumbs and buffering points locally in Room DB.',
+          'Flutter application structured with BLoC and Clean Architecture principles. Combines REST APIs for marketplace catalogs and trade workflows, sqflite for local data persistence, Firebase Push Notifications for real-time order alerts, and Easebuzz Payment Gateway for secure transactions.',
       hardChallenges:
-          'Rendering hundreds of dynamically updating vehicle markers, route polylines, and geofence polygons on lower-tier Android hardware without dropping below 60 FPS or causing memory leaks in location callbacks.',
+          'Managing asynchronous multi-step B2B procurement flows and Easebuzz payment gateway callbacks without state drift, while keeping local sqflite data and remote order statuses synchronized reliably.',
       quantifiableImpact:
-          'Achieved sub-200ms telemetry latency, decreased fleet idle time by 30%, and delivered 99.8% operational uptime during high-volume peak logistics dispatches.',
+          'Reached 5K+ downloads across Google Play Store and Apple App Store, streamlining B2B buyer-seller procurement and digital trade payments on a unified cross-platform codebase.',
+      platforms: ['Android', 'iOS'],
+      screenshotUrl: 'assets/images/buildistan.jpeg',
+      links: [
+        ProjectLink(
+          label: 'Play Store',
+          url: 'https://play.google.com/store/apps/details?id=com.buildistan.b2b',
+          type: ProjectLinkType.playStore,
+        ),
+        ProjectLink(
+          label: 'App Store',
+          url: 'https://apps.apple.com/app/id6472875216',
+          type: ProjectLinkType.appStore,
+        ),
+      ],
+    ),
+
+    // 5. Shyam Steel - Retail CRM
+    Project(
+      title: 'Retail CRM',
+      period: '2021 – 2024',
+      company: 'Shyam Steel Industries Ltd.',
+      category: ProjectCategory.shyamSteel,
+      stackSummary: 'Native Android · Kotlin · MVVM · Clean Architecture · Room · Retrofit · Offline-First Sync',
+      techStack: [
+        'Android SDK',
+        'Kotlin',
+        'MVVM',
+        'Clean Architecture',
+        'Room DB',
+        'Retrofit',
+        'Offline-First Sync',
+        'RxJava',
+        'GPS Location Services',
+      ],
+      overview:
+          'Full-scale offline-first retail field management app featuring local data caching, bidirectional synchronization, dealer check-ins, and GPS workflow automation.',
+      myRole:
+          'Senior Android Developer responsible for Kotlin MVVM & Clean Architecture, Room local caching, bidirectional offline-first sync with Retrofit, dealer check-ins, and GPS workflow automation.',
+      problemScope:
+          'Field retail teams working across low-connectivity territories required dependable mobile workflows for dealer check-ins, visit tracking, and field operations without losing updates when offline.',
+      technicalArchitecture:
+          'Native Android application written in Kotlin using MVVM and Clean Architecture. Room DB provides local data caching with bidirectional synchronization to backend REST APIs via Retrofit, paired with GPS location workflow automation.',
+      hardChallenges:
+          'Ensuring reliable bidirectional synchronization between locally cached Room records and remote backend APIs across intermittent rural connectivity while keeping background GPS workflows responsive and maintainable.',
+      quantifiableImpact:
+          'Modernized field retail operations with full offline-first reliability, automated dealer check-ins, and dependable bidirectional data sync across diverse Android devices.',
+      platforms: ['Android'],
+      screenshotUrl: 'assets/images/crm.jpeg',
+    ),
+
+    // 6. DCC Services - DrLife
+    Project(
+      title: 'DrLife',
+      period: 'Jan 2020 – Sep 2020',
+      company: 'DCC Services Pvt. Ltd.',
+      category: ProjectCategory.clientSolutions,
+      stackSummary: 'Native Android · Java · Android SDK · REST APIs · SQLite',
+      techStack: [
+        'Android SDK',
+        'Java',
+        'REST APIs',
+        'SQLite',
+      ],
+      overview:
+          'Customized healthcare and medical services Android application enabling appointment booking, patient record management, intuitive navigation, and responsive layout rendering.',
+      myRole:
+          'Android Developer (Associate Consultant) collaborating with product managers to deliver reliable UI components, appointment and patient-record workflows, REST API integrations, and SQLite storage with a reduced memory footprint.',
+      problemScope:
+          'Healthcare providers and patients needed a dependable, responsive Android application for scheduling appointments and managing patient records across a wide range of Android devices with constrained memory.',
+      technicalArchitecture:
+          'Built natively with Java and the Android SDK, integrating REST APIs for healthcare service workflows and SQLite for local patient and appointment data storage, with responsive XML layouts tuned for low memory usage.',
+      hardChallenges:
+          'Translating complex healthcare product requirements into intuitive navigation and reliable UI components while keeping the application memory footprint lean across diverse Android hardware tiers.',
+      quantifiableImpact:
+          'Delivered streamlined appointment booking and patient record management with improved navigation responsiveness and reduced memory footprint across diverse Android devices.',
       platforms: ['Android'],
       screenshotUrl: null,
       links: [
@@ -281,36 +270,105 @@ class ProfileData {
       ],
     ),
 
-    // 7. Nat IT Solved - Message Club
+    // 7. Matrix Media Solution - Staffer
     Project(
-      title: 'Message Club',
-      period: '2017 – 2019',
-      company: 'Nat IT Solved Pvt. Ltd.',
+      title: 'Staffer',
+      period: 'Nov 2018 – Dec 2019',
+      company: 'Matrix Media Solution Pvt. Ltd.',
       category: ProjectCategory.clientSolutions,
-      stackSummary: 'Native Android · Kotlin · MVVM · LiveData · Room DB · Retrofit · FCM Batch Dispatch',
+      stackSummary: 'Native Android · Android SDK · Retrofit · REST APIs · GPS Location Services',
       techStack: [
-        'Native Android',
-        'Kotlin',
-        'MVVM',
-        'LiveData',
-        'Room DB',
+        'Android SDK',
         'Retrofit',
-        'WorkManager',
-        'Firebase FCM',
-        'Coroutines',
+        'REST APIs',
+        'GPS Location Services',
       ],
       overview:
-          'High-throughput broadcast SMS and CRM messaging Android application engineered to deliver multi-channel notification campaigns, transactional alerts, and customer engagement communications.',
+          'Workforce and attendance management Android application supporting employee scheduling, real-time shift tracking, and field workforce operations with third-party REST API integrations.',
       myRole:
-          'Android Application Developer implementing the MVVM architecture with LiveData, asynchronous batch dispatch pipeline, local Room DB message deduplication engine, and campaign preview UI.',
+          'Android Developer building employee scheduling, live shift tracking, GPS-backed field attendance workflows, third-party REST API integrations, and performance/memory optimizations.',
       problemScope:
-          'Enterprise organizations needed to broadcast millions of time-sensitive transactional and marketing alerts simultaneously without message starvation, thread locks, or notification delivery failure.',
+          'Organizations managing distributed shift workers needed reliable employee scheduling, real-time shift tracking, and location-aware field attendance across fragmented Android OS versions and low-to-mid range hardware.',
       technicalArchitecture:
-          'Clean Architecture with MVVM and Android Architecture Components (LiveData, ViewModel). Integrated Room DB for prioritized message queues, Retrofit for adaptive HTTP connection pooling, and WorkManager for reliable background sync.',
+          'Native Android application utilizing Retrofit for third-party REST API integrations and GPS Location Services for real-time shift and attendance tracking across diverse Android OS versions.',
       hardChallenges:
-          'Processing burst notification payloads of up to 10,000 incoming alerts in quick succession while maintaining sub-15ms local Room query response times and zero UI freeze.',
+          'Optimizing execution speed and eliminating memory leaks on low-to-mid range Android devices while keeping third-party REST API integrations stable across multiple Android OS versions.',
       quantifiableImpact:
-          'Successfully dispatched 5M+ monthly notifications with a 99.95% delivery receipt accuracy, reducing UI rendering latency by 40%.',
+          'Improved application runtime speed and reduced memory leaks across budget hardware models while enabling reliable field workforce scheduling and attendance tracking.',
+      platforms: ['Android'],
+      screenshotUrl: null,
+      links: [
+        ProjectLink(
+          label: 'GitHub',
+          url: 'https://github.com/JayDutta7',
+          type: ProjectLinkType.github,
+        ),
+      ],
+    ),
+
+    // 8. Natit Solved - Captain Logistics
+    Project(
+      title: 'Captain Logistics',
+      period: 'Apr 2017 – Nov 2018',
+      company: 'Natit Solved Pvt. Ltd.',
+      category: ProjectCategory.clientSolutions,
+      stackSummary: 'Native Android · Android SDK · Google Maps API · Background Location Services',
+      techStack: [
+        'Android SDK',
+        'Google Maps API',
+        'Background Location Services',
+        'REST APIs',
+      ],
+      overview:
+          'Real-time fleet logistics and consignment tracking Android application for drivers and dispatchers with live route updates and status synchronization.',
+      myRole:
+          'Junior Android Developer building driver and dispatcher tracking workflows, Google Maps API route views, background location services, and consignment status synchronization.',
+      problemScope:
+          'Logistics drivers and dispatchers needed live visibility into active consignments, delivery routes, and status transitions without manually relaying location updates.',
+      technicalArchitecture:
+          'Native Android application combining Google Maps API for live route rendering, Background Location Services for continuous driver tracking, and RESTful status synchronization.',
+      hardChallenges:
+          'Keeping driver route updates and consignment statuses reliably synchronized in the background while maintaining smooth map rendering and stable production performance.',
+      quantifiableImpact:
+          'Enabled real-time fleet and consignment visibility for both drivers and dispatchers, improving delivery coordination and live status tracking accuracy.',
+      platforms: ['Android'],
+      screenshotUrl: null,
+      links: [
+        ProjectLink(
+          label: 'GitHub',
+          url: 'https://github.com/JayDutta7',
+          type: ProjectLinkType.github,
+        ),
+      ],
+    ),
+
+    // 9. Natit Solved - Massage Club
+    Project(
+      title: 'Massage Club',
+      period: 'Apr 2017 – Nov 2018',
+      company: 'Natit Solved Pvt. Ltd.',
+      category: ProjectCategory.clientSolutions,
+      stackSummary: 'Native Android · Java · Android SDK · REST APIs · JSON · Material UI',
+      techStack: [
+        'Android SDK',
+        'Java',
+        'REST APIs',
+        'JSON',
+        'Material UI',
+        'GPS Location Services',
+      ],
+      overview:
+          'On-demand in-home massage and wellness Android application (massageclub.ca) powering client and therapist workflows with appointment scheduling, geolocation-based therapist matching, treatment customization, and secure booking management.',
+      myRole:
+          'Junior Android Developer implementing client and therapist booking workflows, geolocation-based therapist matching, treatment customization, REST/JSON integrations, Material UI refinements, and bug fixing.',
+      problemScope:
+          'Clients booking in-home wellness sessions and mobile therapists needed coordinated Android workflows for discovering nearby therapists, customizing treatments, scheduling appointments, and managing bookings securely.',
+      technicalArchitecture:
+          'Native Android application built with Java, Android SDK, Material UI, REST APIs, and JSON payload parsing, integrated with geolocation services to match clients with nearby therapists.',
+      hardChallenges:
+          'Coordinating dual client and therapist scheduling flows, resolving critical production bugs, refining UI layout performance, and supporting continuous build verification testing.',
+      quantifiableImpact:
+          'Delivered a production on-demand wellness booking experience for massageclub.ca across client and therapist apps with improved UI responsiveness and build stability.',
       platforms: ['Android'],
       screenshotUrl: 'assets/images/massageclub.jpg',
       links: [
@@ -319,39 +377,104 @@ class ProfileData {
           url: 'https://play.google.com/store/apps/details?id=com.massageclub&hl=en',
           type: ProjectLinkType.playStore,
         ),
+        ProjectLink(
+          label: 'massageclub.ca',
+          url: 'https://massageclub.ca',
+          type: ProjectLinkType.web,
+        ),
       ],
     ),
 
-    // 8. Matrix Media Solution - Staffer
+    // -------------------------------------------------------------------------
+    // Personal R&D Projects (from Jayajit_Dutta_CV.pdf — Page 3)
+    // -------------------------------------------------------------------------
+
+    // 10. Personal R&D - SiInterview
     Project(
-      title: 'Staffer',
-      period: '2018 – 2019',
-      company: 'Matrix Media Solution Pvt. Ltd.',
-      category: ProjectCategory.clientSolutions,
-      stackSummary: 'Native Android · Kotlin · MVVM · LiveData · Room DB · CalendarProvider · WorkManager',
+      title: 'SiInterview',
+      period: 'Personal R&D',
+      company: 'AI-Powered Interview Prep',
+      category: ProjectCategory.personal,
+      stackSummary: 'Flutter · Dart · Riverpod · Clean Architecture · Isar · Gemini API · LiteRT · MediaPipe',
       techStack: [
-        'Native Android',
-        'Kotlin',
+        'Flutter',
+        'Dart',
+        'Riverpod',
         'MVVM',
-        'LiveData',
-        'Room DB',
-        'CalendarProvider',
-        'WorkManager',
-        'Coroutines',
-        'Retrofit',
+        'Clean Architecture',
+        'Isar',
+        'Gemini API',
+        'Speech-to-Text',
+        'Text-to-Speech',
+        'LiteRT (TFLite)',
+        'MediaPipe Vision',
+        'Google Face Detector',
       ],
       overview:
-          'Workforce shift scheduling and roster management Android app enabling healthcare and retail teams to manage shift availability, resolve scheduling conflicts, and sync rosters with native Android calendars.',
+          'AI-powered technical interview preparation app combining Gemini API structured JSON quizzes with deduplication, reactive Isar local streams, score history analytics, and a live 1:1 camera and voice mock interview module with real-time conversational AI evaluation.',
       myRole:
-          'Android Engineer responsible for implementing the MVVM architecture with LiveData, conflict resolution engine, Android CalendarProvider two-way synchronization, and offline Room caching.',
+          'Creator & Solo Architect — designed the Flutter MVVM + Clean Architecture codebase, Riverpod state management, reactive Isar storage layer, Gemini API quiz pipeline, and real-time voice/vision mock interview module.',
       problemScope:
-          'Shift workers often missed unscheduled roster changes due to disconnected scheduling systems. The product required real-time shift conflict resolution with two-way synchronization to the native Android Calendar.',
+          'Static interview question banks repeat prompts quickly and cannot simulate live spoken technical interviews. SiInterview explores an offline-capable Flutter experience with non-repeating AI-generated quizzes, score tracking, and interactive camera-and-voice mock interviews.',
       technicalArchitecture:
-          'MVVM Clean Architecture using Android Jetpack ViewModel & LiveData for state management. Integrated Android CalendarProvider ContentResolver API, Room DB for local shift caching, and WorkManager for periodic background roster sync.',
+          'Architected in Flutter with MVVM + Clean Architecture, Riverpod state management, and reactive Isar local streams. Pairs Gemini API structured JSON quizzes with local deduplication and an analytics dashboard tracking score history. Live 1:1 mock interviews combine Speech-to-Text, Text-to-Speech (with barge-in interruption), Google Face Detector powered by LiteRT and the MediaPipe Vision library, and real-time conversational AI evaluation.',
       hardChallenges:
-          'Managing two-way synchronization between cloud shift updates and Android CalendarProvider without creating duplicate entries, calendar permission crashes, or race conditions across different time zones.',
+          'Coordinating low-latency bidirectional voice interaction with barge-in interruption between Speech-to-Text and Text-to-Speech, running on-device face detection smoothly via LiteRT and MediaPipe Vision, and preventing repeat AI-generated quiz questions with local deduplication.',
       quantifiableImpact:
-          'Eliminated 80% of workforce scheduling disputes, automated shift reminders for 15,000+ frontline workers, and attained a 4.7★ store rating.',
+          'Demonstrates end-to-end integration of Flutter Clean Architecture, reactive Isar streams, structured Gemini API JSON generation, real-time conversational AI evaluation, and on-device vision/voice pipelines.',
+      keyFeatures: [
+        'Gemini API structured JSON quizzes with deduplication to prevent repeat questions',
+        'Reactive Isar local streams powering an analytics dashboard for score history',
+        'Live 1:1 camera & voice mock interview with Speech-to-Text and barge-in-interruptible Text-to-Speech',
+        'On-device Google Face Detector powered by LiteRT and the MediaPipe Vision library',
+        'Real-time conversational AI answer evaluation',
+      ],
+      platforms: ['Android', 'iOS'],
+      screenshotUrl: null,
+      links: [
+        ProjectLink(
+          label: 'GitHub',
+          url: 'https://github.com/JayDutta7',
+          type: ProjectLinkType.github,
+        ),
+      ],
+    ),
+
+    // 11. Personal R&D - Smart Doc Scanner
+    Project(
+      title: 'Smart Doc Scanner',
+      period: 'Active R&D',
+      company: 'Multi-Tier AI OCR & Vision',
+      category: ProjectCategory.personal,
+      stackSummary: 'Native Android · CameraX · ML Kit · Cloud Vision API · Gemini API · LiteRT · ZXing',
+      techStack: [
+        'Android SDK',
+        'CameraX',
+        'Google ML Kit',
+        'Google Cloud Vision API',
+        'Gemini API',
+        'LiteRT (TFLite)',
+        'ZXing Core',
+      ],
+      overview:
+          'Multi-tier AI OCR and computer vision Android tool engineered with Google ML Kit, Cloud Vision API, and Gemini verification, featuring CameraX image segmentation, object detection, LiteRT (TFLite) recognition, and ZXing QR generation & sharing.',
+      myRole:
+          'Creator & Solo Engineer — built the multi-tier OCR pipeline, CameraX capture/segmentation and object detection workflows, LiteRT (TFLite) recognition integration, ZXing QR generation/sharing, and ongoing Bengali OCR / searchable PDF R&D.',
+      problemScope:
+          'Single-tier mobile OCR often struggles with complex document layouts, low-contrast photos, and regional scripts such as Bengali. This tool explores combining fast on-device recognition with cloud OCR and LLM verification.',
+      technicalArchitecture:
+          'Native Android computer vision pipeline integrating CameraX image segmentation and object detection, Google ML Kit OCR, LiteRT (TFLite) recognition, Google Cloud Vision API, Gemini API verification, and ZXing Core for QR code generation and sharing.',
+      hardChallenges:
+          'Orchestrating fast on-device inference alongside Cloud Vision API and Gemini verification, while actively developing accurate Bengali text recognition from images and searchable PDF generation.',
+      quantifiableImpact:
+          'Ongoing personal R&D tool actively expanding toward Bengali text recognition from images and searchable PDF export.',
+      keyFeatures: [
+        'Multi-tier OCR pipeline: Google ML Kit, Cloud Vision API & Gemini verification',
+        'CameraX image segmentation and object detection',
+        'On-device LiteRT (TFLite) recognition',
+        'ZXing Core QR code generation and sharing',
+        'Active R&D: Bengali text recognition from images & searchable PDF generation',
+      ],
       platforms: ['Android'],
       screenshotUrl: null,
       links: [
@@ -363,40 +486,90 @@ class ProfileData {
       ],
     ),
 
-    // 9. DCC Services - DrLife
+    // 12. Personal R&D - Odometer Scanner
     Project(
-      title: 'DrLife',
-      period: '2020 – 2020',
-      company: 'DCC Services Pvt Ltd.',
-      category: ProjectCategory.clientSolutions,
-      stackSummary: 'Native Android · Kotlin · MVVM · LiveData · WebRTC · HIPAA Compliant · SQLCipher · Coroutines',
+      title: 'Odometer Scanner',
+      period: 'Training · 90%+',
+      company: 'On-Device ML & Computer Vision',
+      category: ProjectCategory.personal,
+      stackSummary: 'Native Android · LiteRT (TFLite) · Roboflow · TRODO · X-AnyLabeling · Kaggle',
       techStack: [
-        'Native Android',
-        'Kotlin',
-        'MVVM',
-        'LiveData',
-        'WebRTC',
-        'SQLCipher',
-        'HIPAA Compliance',
-        'Coroutines & Flow',
-        'Clean Architecture',
-        'Retrofit',
+        'Android SDK',
+        'LiteRT (TFLite)',
+        'TRODO',
+        'Roboflow',
+        'X-AnyLabeling',
+        'Kaggle Notebook',
       ],
       overview:
-          'Telemedicine consultation Android app featuring low-latency encrypted video consultations, digital prescription issuance, and HIPAA-compliant patient medical records.',
+          'On-device bike and car odometer scanner using a custom LiteRT model stored in Android assets and invoked locally. Currently training toward 90%+ accuracy.',
       myRole:
-          'Lead Native Android Developer designing the MVVM architecture with LiveData state management, WebRTC peer-to-peer audio/video streaming pipeline, and 256-bit AES SQLCipher patient record storage.',
+          'Creator & ML/Android Engineer — curating real-world bike and car odometer images from TRODO and Roboflow, performing dataset annotation and detailing with X-AnyLabeling, training and exporting the LiteRT model via Kaggle Notebooks, and integrating asset-bundled on-device inference in Android.',
       problemScope:
-          'Remote medical consultations required ultra-low-latency, crystal-clear video streaming over variable mobile networks, while adhering to strict HIPAA regulatory privacy standards for electronic health records.',
+          'Reading real-world bike and car odometers on mobile devices involves glare, motion blur, angled dashboards, analog/digital fonts, and low lighting. Off-the-shelf generic OCR struggles on odometer clusters, motivating a custom lightweight on-device model.',
       technicalArchitecture:
-          'Clean Architecture with MVVM and LiveData. Native WebRTC C++ wrapper bindings for hardware-accelerated video codecs (H.264/VP8), combined with SQLCipher 256-bit AES local database encryption and lifecycle-aware reactive UI observation.',
+          'End-to-end custom ML pipeline combining real-world bike and car odometer images from the TRODO dataset and Roboflow, detailed labeling/annotation with X-AnyLabeling, iterative model training and evaluation inside Kaggle Notebooks, conversion to a LiteRT (.tflite) model stored in Android assets, and local on-device invocation directly from Android.',
       hardChallenges:
-          'Maintaining call stability with dynamic video bitrate downsampling during sudden packet loss on 3G/4G rural networks, while preventing plaintext logging of patient medical notes.',
+          'Curating clean, balanced real-world bike and car odometer imagery across lighting and angle variations, producing precise bounding/digit annotations with X-AnyLabeling, and tuning model accuracy toward the 90%+ target while keeping the LiteRT asset compact for mobile inference.',
       quantifiableImpact:
-          'Enabled 20,000+ secure remote teleconsultations, maintained a 99.4% call connection success rate, and achieved 100% compliance during third-party HIPAA security audits.',
+          'Active training phase — iterating on dataset detailing, labeling quality, and Kaggle training runs to push real-world odometer recognition accuracy past 90%+.',
+      keyFeatures: [
+        'TRODO & Roboflow real-world bike and car odometer datasets',
+        'Annotation & detailing with X-AnyLabeling',
+        'Trained in Kaggle Notebooks; exported as LiteRT (.tflite)',
+        'Stored in Android assets & invoked locally on-device (90%+ target)',
+      ],
       platforms: ['Android'],
       screenshotUrl: null,
       links: [
+        ProjectLink(
+          label: 'GitHub',
+          url: 'https://github.com/JayDutta7',
+          type: ProjectLinkType.github,
+        ),
+      ],
+    ),
+
+    // 13. Personal R&D - Personal Portfolio
+    Project(
+      title: 'Personal Portfolio',
+      period: 'Live · Ongoing',
+      company: 'Developer Portfolio Web App',
+      category: ProjectCategory.personal,
+      stackSummary: 'Flutter · Dart · Riverpod · GitHub Pages',
+      techStack: [
+        'Flutter',
+        'Dart',
+        'Riverpod',
+        'GitHub Pages',
+        'GitHub Actions',
+      ],
+      overview:
+          'Responsive developer portfolio web application built with Flutter, Dart, and Riverpod showcasing mobile applications, technical expertise, and career highlights — hosted on GitHub Pages (jaydutta7.github.io/Portfolio).',
+      myRole:
+          'Creator & Engineer — designed, implemented, tested, and deployed the responsive Flutter Web application with Riverpod state management and automated GitHub Pages deployment.',
+      problemScope:
+          'Needed a responsive, self-engineered portfolio website presenting commercial case studies, personal R&D work, technical capabilities, career progression, and downloadable resume across mobile, tablet, and desktop devices.',
+      technicalArchitecture:
+          'Flutter Web application powered by Dart and Riverpod with multi-language support (English, Bengali, Hindi), adaptive responsive layouts, and automated GitHub Actions deployment to GitHub Pages.',
+      hardChallenges:
+          'Maintaining smooth animations, accessible contrast, and zero layout overflow from compact 320px phones up to 2560px ultrawide displays.',
+      quantifiableImpact:
+          'Live developer portfolio deployed at jaydutta7.github.io/Portfolio with automated CI/CD builds and verified widget/responsive test coverage.',
+      keyFeatures: [
+        'Responsive layouts verified across 12 screen sizes (320px to 2560px)',
+        'Riverpod state management with multi-language support (EN / BN / HI)',
+        'Dedicated Enterprise Case Studies and Personal R&D Projects sections',
+        'Deployed via GitHub Actions to GitHub Pages',
+      ],
+      platforms: ['Web'],
+      screenshotUrl: null,
+      links: [
+        ProjectLink(
+          label: 'Live Site',
+          url: 'https://jaydutta7.github.io/Portfolio/',
+          type: ProjectLinkType.web,
+        ),
         ProjectLink(
           label: 'GitHub',
           url: 'https://github.com/JayDutta7',
@@ -409,7 +582,7 @@ class ProfileData {
   static const Profile _englishProfile = Profile(
     name: name,
     title: 'Senior Android & Flutter Engineer',
-    subtitle: 'Principal Mobile Architect · 9+ Years Production Experience',
+    subtitle: 'Senior Android & Flutter Engineer | Mobile Tech Lead | GenAI & On-Device ML',
     experienceBadge: '9+ Years Experience',
     location: 'Serampore, West Bengal, India',
     phone: phone,
@@ -417,67 +590,137 @@ class ProfileData {
     linkedInUrl: linkedInUrl,
     githubUrl: githubUrl,
     heroIntro:
-        'Senior Android & Flutter Engineer — 9+ years building, deploying, and scaling mission-critical mobile systems, with deep expertise across Native Android and Flutter.',
+        'Senior Android & Flutter Engineer — 9+ years building, deploying, and scaling mission-critical mobile systems, now bridging Native Android and Flutter with Generative AI and on-device ML.',
     aboutMe:
-        'I am a Senior Android & Flutter Engineer with over 9 years of production experience building native Android and cross-platform Flutter applications end-to-end — from system architecture to store releases.\n\nMy core technical stack includes Native Android (Kotlin, Java), Jetpack Compose, MVVM, LiveData, Flutter (Dart), Clean Architecture, BLoC, Riverpod, Room, SQLite, Retrofit, Dio, and Coroutines/Flow.\n\nMy native specializations include Method Channels, Foreground Services, Background Geolocation, BLE/Bluetooth, WebRTC low-latency streaming, SQLCipher database encryption, and resilient offline-first synchronization.\n\nOver the course of my career across Shyam Steel Industries, Nat IT Solved, Matrix Media Solution, and DCC Services, I have engineered 13 verified production apps across Google Play Store and Apple App Store, modernizing architectures, slashing crash rates by 20%, and improving runtime speeds by 20%.',
+        'I am a Senior Android & Flutter Engineer with over 9 years of production experience building native Android and cross-platform Flutter applications end-to-end — from system architecture to store releases — now bridging traditional mobile engineering with Generative AI and on-device ML.\n\nMy core technical stack includes Native Android (Kotlin, Java), Jetpack Compose, Android SDK, CameraX, MVVM, Clean Architecture, Coroutines, Flow, Koin, Hilt, RxJava2, LiveData, Flutter (Dart), Riverpod, BLoC, Provider, Room DB, SQLite, Isar, sqflite, Retrofit, and RESTful APIs.\n\nI also build LLM-powered and on-device vision workflows using Gemini API, OpenAI API, Google ML Kit (OCR, Face Detection, Image Segmentation, Object Detection), Google Cloud Vision API, LiteRT (TFLite), MediaPipe Vision, and ZXing Core — alongside Platform/Method Channels, NDK/JNI, Bluetooth/BLE, Foreground Services, Real-Time GPS & Location Services, Encrypted SharedPreferences, and offline-first sync.\n\nOver the course of my career across Shyam Steel Industries, DCC Services, Matrix Media Solution, and Natit Solved, I have modernized legacy Java codebases to Kotlin & Jetpack Compose, led a 3-developer Agile/Scrum squad, reduced crash rates by 20%, and improved app runtime performance by 20%. Available to join immediately.',
     profilePicture: profilePicture,
     resumeAssetPath: resumeAssetPath,
     resumeDownloadFileName: resumeDownloadFileName,
     seoTitle: 'Jayajit Dutta | Senior Android & Flutter Engineer (9+ Years)',
     seoDescription:
-        'Senior Android & Flutter Engineer with 9+ years of production experience building enterprise and client mobile apps.',
+        'Senior Android & Flutter Engineer with 9+ years of production experience across Native Android, Flutter, Generative AI, and on-device ML.',
     skillCategories: [
       SkillCategory(
-        title: 'Mobile Engineering',
+        title: 'Generative AI & On-Device ML',
+        iconAsset: 'ai',
+        skills: [
+          'Gemini API',
+          'OpenAI API',
+          'ML Kit OCR',
+          'ML Kit Face Detection',
+          'Image Segmentation',
+          'Object Detection',
+          'Google Cloud Vision API',
+          'LiteRT (TFLite)',
+          'MediaPipe Vision',
+          'Speech-to-Text',
+          'Text-to-Speech',
+        ],
+      ),
+      SkillCategory(
+        title: 'Languages & Native Android',
         iconAsset: 'mobile',
-        skills: ['Kotlin', 'Android SDK', 'Flutter', 'Dart', 'Jetpack Compose', 'Coroutines', 'Dagger / Hilt', 'Java'],
+        skills: [
+          'Kotlin',
+          'Dart',
+          'Java',
+          'Android SDK',
+          'Jetpack Compose',
+          'CameraX',
+          'Coroutines',
+          'Flow',
+        ],
       ),
       SkillCategory(
-        title: 'Architecture & State',
+        title: 'Architecture & DI',
         iconAsset: 'architecture',
-        skills: ['Clean Architecture', 'MVVM', 'LiveData', 'BLoC', 'Riverpod', 'Repository Pattern', 'Dependency Injection'],
+        skills: [
+          'Clean Architecture',
+          'Multi-Module',
+          'MVVM',
+          'UDF',
+          'Koin',
+          'Hilt',
+          'RxJava2',
+          'LiveData',
+        ],
       ),
       SkillCategory(
-        title: 'Native Specializations',
-        iconAsset: 'other',
-        skills: ['Method Channels', 'Barcode & QR Scanning (ML Kit)', 'Foreground Services', 'Background Geolocation', 'BLE / Bluetooth', 'WebRTC'],
-      ),
-      SkillCategory(
-        title: 'Data & Sync',
-        iconAsset: 'storage',
-        skills: ['Offline-First Sync', 'Room DB', 'SQLCipher', 'SQLite', 'WorkManager'],
-      ),
-      SkillCategory(
-        title: 'Networking & Telemetry',
-        iconAsset: 'networking',
-        skills: ['Easebuzz Payment Gateway', 'Retrofit', 'Dio', 'Coroutines & Flow', 'REST APIs', 'WebSockets', 'RxJava'],
-      ),
-      SkillCategory(
-        title: 'Cloud & Quality',
+        title: 'Cross-Platform (Flutter)',
         iconAsset: 'state',
-        skills: ['Firebase Auth & FCM', 'CI/CD Pipelines', 'Crashlytics', 'Unit & Widget Testing'],
+        skills: [
+          'Flutter',
+          'Riverpod',
+          'BLoC',
+          'Provider',
+          'Method Channels',
+          'Platform Channels',
+        ],
+      ),
+      SkillCategory(
+        title: 'Data & Storage',
+        iconAsset: 'storage',
+        skills: [
+          'Room DB',
+          'SQLite',
+          'Isar',
+          'sqflite',
+          'Firebase RTDB',
+          'Encrypted SharedPrefs',
+          'Offline-First Sync',
+        ],
+      ),
+      SkillCategory(
+        title: 'Networking & Hardware',
+        iconAsset: 'networking',
+        skills: [
+          'Retrofit',
+          'RESTful APIs',
+          'Firebase FCM',
+          'Payment Gateways',
+          'ZXing Core (QR)',
+          'Bluetooth / BLE',
+          'GPS & Location',
+          'Foreground Services',
+          'NDK / JNI',
+        ],
+      ),
+      SkillCategory(
+        title: 'Tools & Methodologies',
+        iconAsset: 'tools',
+        skills: [
+          'Git',
+          'GitHub',
+          'GitHub Actions',
+          'Bitbucket',
+          'CI/CD Pipelines',
+          'Postman',
+          'Android Studio',
+          'Agile / Scrum',
+          'Material Design 3',
+        ],
       ),
     ],
     experience: [
       ExperienceItem(
         company: 'Shyam Steel Industries Ltd.',
-        role: 'Senior Android & Flutter Developer',
+        role: 'Senior Android Developer & Flutter Developer',
         period: 'Sep 2020 – Present',
         isCurrent: true,
         highlights: [
-          'Architected and delivered 5 flagship enterprise mobile apps: Ghareka Consumer App, Ghareka PMT, Retail CRM, Buildistan, and Pariwar.',
-          'Spearheaded codebase modernization from legacy Java to modern Kotlin & Jetpack Compose, improving runtime speeds by 20% and slashing crash rates by 20%.',
-          'Engineered Easebuzz payment gateway checkout flows, Google ML Kit barcode & QR coupon scanning, resilient offline Room sync, and battery-optimized GPS tracking.',
-          'Mentored an Agile engineering squad, owning sprint planning, automated testing, and CI/CD releases.',
+          'Architected and delivered 5+ flagship enterprise mobile apps: Ghareka PMT, Ghareka Consumer App, Pariwar App, Buildistan, and Retail CRM — improving runtime performance by 20%.',
+          'Spearheaded migration from legacy Java to Kotlin and Jetpack Compose, reducing application crash rates by 20% and improving maintainability.',
+          'Led and mentored a 3-developer Agile/Scrum squad, driving sprint planning, architectural code reviews, and on-time feature delivery.',
+          'Integrated RESTful APIs, background push notifications, and real-time GPS location tracking for field workforce operations, driving a 15% increase in user engagement.',
         ],
       ),
       ExperienceItem(
-        company: 'DCC Services Pvt Ltd.',
-        role: 'Android Engineer / Consultant',
+        company: 'DCC Services Pvt. Ltd.',
+        role: 'Android Developer (Associate Consultant)',
         period: 'Jan 2020 – Sep 2020',
         highlights: [
-          'Engineered "DrLife" Native Android telemedicine app in Kotlin with MVVM and LiveData, featuring WebRTC peer-to-peer low-latency streaming and SQLCipher encrypted health records.',
-          'Enforced rigorous HIPAA compliance standards and eliminated data leakage risks.',
+          'Engineered "DrLife" healthcare & medical services Android app (Java, Android SDK, REST APIs, SQLite) with appointment booking, patient record management, intuitive navigation, and responsive layouts.',
+          'Collaborated with product managers to build reliable UI components with a reduced memory footprint across diverse Android devices.',
         ],
       ),
       ExperienceItem(
@@ -485,17 +728,17 @@ class ProfileData {
         role: 'Android Developer',
         period: 'Nov 2018 – Dec 2019',
         highlights: [
-          'Architected "Staffer" Native Android workforce scheduling app using Kotlin, MVVM, and LiveData with dynamic shift conflict resolution.',
-          'Engineered two-way calendar synchronization using Android CalendarProvider ContentResolver API and Room DB offline caching.',
+          'Built "Staffer" workforce & attendance management app (Android SDK, Retrofit, GPS Location Services) with employee scheduling, real-time shift tracking, and third-party REST API integrations.',
+          'Optimized application execution speed and minimized memory leaks across low-to-mid range mobile hardware models.',
         ],
       ),
       ExperienceItem(
-        company: 'Nat IT Solved Pvt. Ltd.',
-        role: 'Android Application Developer',
-        period: 'Apr 2017 – Oct 2018',
+        company: 'Natit Solved Pvt. Ltd.',
+        role: 'Android Developer (Junior Android Developer)',
+        period: 'Apr 2017 – Nov 2018',
         highlights: [
-          'Developed "Captain Logistics" Native Android fleet dispatch app in Kotlin using MVVM, LiveData, and real-time WebSocket GPS telemetry.',
-          'Built "Message Club" Native Android broadcast messaging platform with Kotlin, MVVM, LiveData, Retrofit, and batch Room DB queues.',
+          'Developed "Captain Logistics" fleet & delivery tracking app (Android SDK, Google Maps API, Background Location Services) with live route updates and status synchronization.',
+          'Built "Massage Club" (massageclub.ca) on-demand in-home massage & wellness app (Java, Android SDK, REST APIs, JSON, Material UI) with client/therapist scheduling and geolocation matching.',
         ],
       ),
     ],
@@ -585,33 +828,33 @@ class ProfileData {
       ),
     ],
     flutterArchitecturePipeline: [
-      'Flutter UI (Declarative)',
-      'BLoC / Riverpod State',
-      'Clean Architecture Use Cases',
-      'Repository Pattern',
-      'REST APIs & WebSockets',
-      'Offline Database (SQLite / Room)',
-      'Firebase & Push Notifications',
-      'Production Release',
+      'Flutter UI (Material Design 3)',
+      'Riverpod / BLoC / Provider State',
+      'Clean Architecture & UDF',
+      'Platform / Method Channels',
+      'RESTful APIs & Retrofit',
+      'Offline Database (SQLite / sqflite)',
+      'Firebase RTDB & FCM',
+      'CI/CD & Production Release',
     ],
     androidArchitecturePipeline: [
-      'Jetpack Compose / XML UI',
-      'MVVM Architecture',
-      'Clean Architecture (Domain/Data)',
-      'ViewModel & LiveData / StateFlow',
+      'Jetpack Compose / Material Design 3',
+      'MVVM & Unidirectional Data Flow',
+      'Multi-Module Clean Architecture',
+      'ViewModel & LiveData / Flow',
       'Dependency Injection (Hilt / Koin)',
-      'Coroutines & Flow',
-      'Repository Layer',
-      'Retrofit & WebRTC',
-      'Room DB & SQLCipher',
-      'Production Release',
+      'Coroutines, Flow & RxJava2',
+      'Retrofit & RESTful APIs',
+      'Room DB & Encrypted SharedPreferences',
+      'Foreground Services / NDK / BLE',
+      'CI/CD & Production Release',
     ],
   );
 
   static const Profile _bengaliProfile = Profile(
     name: name,
     title: 'সিনিয়র অ্যান্ড্রয়েড ও ফ্ল্যাটার ইঞ্জিনিয়ার',
-    subtitle: 'প্রিন্সিপাল মোবাইল আর্কিটেক্ট · ৯+ বছরের অভিজ্ঞতা',
+    subtitle: 'মোবাইল টেক লিড · জেন-এআই ও অন-ডিভাইস এমএল · ৯+ বছরের অভিজ্ঞতা',
     experienceBadge: '৯+ বছরের অভিজ্ঞতা',
     location: 'শ্রীরামপুর, পশ্চিমবঙ্গ, ভারত',
     phone: phone,
@@ -629,29 +872,104 @@ class ProfileData {
     seoDescription: '৯+ বছরের অভিজ্ঞতাসম্পন্ন সিনিয়র অ্যান্ড্রয়েড ও ফ্ল্যাটার ইঞ্জিনিয়ার।',
     skillCategories: [
       SkillCategory(
-        title: 'মোবাইল ইঞ্জিনিয়ারিং',
+        title: 'জেনারেটিভ এআই ও অন-ডিভাইস এমএল',
+        iconAsset: 'ai',
+        skills: [
+          'Gemini API',
+          'OpenAI API',
+          'ML Kit OCR',
+          'ML Kit Face Detection',
+          'Image Segmentation',
+          'Object Detection',
+          'Google Cloud Vision API',
+          'LiteRT (TFLite)',
+          'MediaPipe Vision',
+          'Speech-to-Text',
+          'Text-to-Speech',
+        ],
+      ),
+      SkillCategory(
+        title: 'ভাষা ও নেটিভ অ্যান্ড্রয়েড',
         iconAsset: 'mobile',
-        skills: ['Kotlin', 'Android SDK', 'Flutter', 'Dart', 'Jetpack Compose', 'Coroutines', 'Dagger / Hilt', 'Java'],
+        skills: [
+          'Kotlin',
+          'Dart',
+          'Java',
+          'Android SDK',
+          'Jetpack Compose',
+          'CameraX',
+          'Coroutines',
+          'Flow',
+        ],
       ),
       SkillCategory(
-        title: 'আর্কিটেকচার ও স্টেট',
+        title: 'আর্কিটেকচার ও ডিআই',
         iconAsset: 'architecture',
-        skills: ['Clean Architecture', 'MVVM', 'LiveData', 'BLoC', 'Riverpod', 'Repository Pattern'],
+        skills: [
+          'Clean Architecture',
+          'Multi-Module',
+          'MVVM',
+          'UDF',
+          'Koin',
+          'Hilt',
+          'RxJava2',
+          'LiveData',
+        ],
       ),
       SkillCategory(
-        title: 'নেটিভ স্পেশালাইজেশন',
-        iconAsset: 'other',
-        skills: ['Method Channels', 'Barcode & QR Scanning', 'Foreground Services', 'Background Geolocation', 'BLE', 'WebRTC'],
+        title: 'ক্রস-প্ল্যাটফর্ম (ফ্ল্যাটার)',
+        iconAsset: 'state',
+        skills: [
+          'Flutter',
+          'Riverpod',
+          'BLoC',
+          'Provider',
+          'Method Channels',
+          'Platform Channels',
+        ],
       ),
       SkillCategory(
-        title: 'ডাটা ও সিঙ্ক',
+        title: 'ডাটা ও স্টোরেজ',
         iconAsset: 'storage',
-        skills: ['Offline-First Sync', 'Room DB', 'SQLCipher', 'SQLite', 'WorkManager'],
+        skills: [
+          'Room DB',
+          'SQLite',
+          'Isar',
+          'sqflite',
+          'Firebase RTDB',
+          'Encrypted SharedPrefs',
+          'Offline-First Sync',
+        ],
       ),
       SkillCategory(
-        title: 'নেটওয়ার্কিং ও ক্লাউড',
+        title: 'নেটওয়ার্কিং ও হার্ডওয়্যার',
         iconAsset: 'networking',
-        skills: ['Easebuzz Payment Gateway', 'Retrofit', 'Dio', 'Coroutines & Flow', 'REST APIs', 'WebSockets', 'Firebase'],
+        skills: [
+          'Retrofit',
+          'RESTful APIs',
+          'Firebase FCM',
+          'Payment Gateways',
+          'ZXing Core (QR)',
+          'Bluetooth / BLE',
+          'GPS & Location',
+          'Foreground Services',
+          'NDK / JNI',
+        ],
+      ),
+      SkillCategory(
+        title: 'টুলস ও মেথডোলজি',
+        iconAsset: 'tools',
+        skills: [
+          'Git',
+          'GitHub',
+          'GitHub Actions',
+          'Bitbucket',
+          'CI/CD Pipelines',
+          'Postman',
+          'Android Studio',
+          'Agile / Scrum',
+          'Material Design 3',
+        ],
       ),
     ],
     experience: [
@@ -661,27 +979,27 @@ class ProfileData {
         period: 'সেপ্টেম্বর ২০২০ – বর্তমান',
         isCurrent: true,
         highlights: [
-          'ঘরেকা কনজিউমার অ্যাপ, ঘরেকা পিএমটি, রিটেল সিআরএম, বিল্ডিস্টান এবং পরিবার অ্যাপ আর্কিটেক্ট ও তৈরি করেছেন।',
-          'লেগ্যাসি জাভা থেকে কোটলিনে মাইগ্রেশনের মাধ্যমে ক্র্যাশ রেট ২০% কমিয়েছেন এবং পারফরম্যান্স ২০% বাড়িয়েছেন।',
+          'ঘরেকা পিএমটি, ঘরেকা কনজিউমার অ্যাপ, পরিবার অ্যাপ, বিল্ডিস্টান এবং রিটেল সিআরএম আর্কিটেক্ট ও তৈরি করেছেন।',
+          'লেগ্যাসি জাভা থেকে কোটলিন ও জেটপ্যাক কম্পোজে মাইগ্রেশনের মাধ্যমে ক্র্যাশ রেট ২০% কমিয়েছেন এবং পারফরম্যান্স ২০% বাড়িয়েছেন।',
         ],
       ),
       ExperienceItem(
         company: 'ডিসিসি সার্ভিসেস প্রাইভেট লিমিটেড',
-        role: 'অ্যাসোসিয়েট কনসালটেন্ট',
+        role: 'অ্যান্ড্রয়েড ডেভেলপার (অ্যাসোসিয়েট কনসালটেন্ট)',
         period: 'জানুয়ারি ২০২০ – সেপ্টেম্বর ২০২০',
-        highlights: ['ডক্টরলাইফ টেলিমেডিসিন অ্যাপ্লিকেশনে WebRTC স্ট্রিমিং ও SQLCipher তৈরি করেছেন।'],
+        highlights: ['ডক্টরলাইফ হেলথকেয়ার অ্যাপ্লিকেশনে অ্যাপয়েন্টমেন্ট বুকিং, পেশেন্ট রেকর্ড ও SQLite স্টোরেজ তৈরি করেছেন (Java, Android SDK, REST APIs)।'],
       ),
       ExperienceItem(
         company: 'ম্যাট্রিক্স মিডিয়া সলিউশন প্রাইভেট লিমিটেড',
-        role: 'অ্যান্ড্রয়েড ও ফ্ল্যাটার ডেভেলপার',
+        role: 'অ্যান্ড্রয়েড ডেভেলপার',
         period: 'নভেম্বর ২০১৮ – ডিসেম্বর ২০১৯',
-        highlights: ['স্টাফার শিডিউলিং অ্যাপে ক্যালেন্ডার সিঙ্ক ও মেথড চ্যানেল ইঞ্জিনিয়ারিং করেছেন।'],
+        highlights: ['স্টাফার ওয়ার্কফোর্স অ্যাপে এমপ্লয়ি শিডিউলিং, রিয়েল-টাইম শিফট ট্র্যাকিং ও GPS লোকেশন সার্ভিস তৈরি করেছেন (Retrofit, REST APIs)।'],
       ),
       ExperienceItem(
-        company: 'ন্যাট আইটি সলভড প্রাইভেট লিমিটেড',
-        role: 'মোবাইল অ্যাপ্লিকেশন ডেভেলপার',
-        period: 'এপ্রিল ২০১৭ – অক্টোবর ২০১৮',
-        highlights: ['ক্যাপ্টেন লজিস্টিক্সে রিয়েল-টাইম জিপিএস এবং মেসেজ ক্লাবে ব্যাচ নোটিফিকেশন তৈরি করেছেন।'],
+        company: 'ন্যাট ইট সলভড প্রাইভেট লিমিটেড',
+        role: 'অ্যান্ড্রয়েড ডেভেলপার (জুনিয়র)',
+        period: 'এপ্রিল ২০১৭ – নভেম্বর ২০১৮',
+        highlights: ['ক্যাপ্টেন লজিস্টিক্সে Google Maps ও ব্যাকগ্রাউন্ড লোকেশন ট্র্যাকিং এবং মাসাজ ক্লাব (massageclub.ca) বুকিং অ্যাপ তৈরি করেছেন।'],
       ),
     ],
     projects: _verifiedProjects,
@@ -782,7 +1100,7 @@ class ProfileData {
       'এমভিভিএম আর্কিটেকচার',
       'ক্লিন আর্কিটেকচার',
       'কোরুটিন্স ও ফ্লো',
-      'রুম ডিবি ও এসকিউএলসাইফার',
+      'রুম ডিবি ও এনক্রিপ্টেড প্রেফারেন্স',
       'প্রোডাকশন রিলিজ',
     ],
   );
@@ -790,7 +1108,7 @@ class ProfileData {
   static const Profile _hindiProfile = Profile(
     name: name,
     title: 'सीनियर एंड्रॉइड और फ़्लटर इंजीनियर',
-    subtitle: 'प्रिंसिपल मोबाइल आर्किटेक्ट · 9+ वर्षों का अनुभव',
+    subtitle: 'मोबाइल टेक लीड · जेन-एआई और ऑन-डिवाइस एमएल · 9+ वर्षों का अनुभव',
     experienceBadge: '9+ वर्षों का अनुभव',
     location: 'श्रीरामपुर, पश्चिम बंगाल, भारत',
     phone: phone,
@@ -808,29 +1126,104 @@ class ProfileData {
     seoDescription: '9+ वर्षों के अनुभव वाले सीनियर एंड्रॉइड और फ़्लटर इंजीनियर।',
     skillCategories: [
       SkillCategory(
-        title: 'मोबाइल इंजीनियरिंग',
+        title: 'जेनरेटिव एआई और ऑन-डिवाइस एमएल',
+        iconAsset: 'ai',
+        skills: [
+          'Gemini API',
+          'OpenAI API',
+          'ML Kit OCR',
+          'ML Kit Face Detection',
+          'Image Segmentation',
+          'Object Detection',
+          'Google Cloud Vision API',
+          'LiteRT (TFLite)',
+          'MediaPipe Vision',
+          'Speech-to-Text',
+          'Text-to-Speech',
+        ],
+      ),
+      SkillCategory(
+        title: 'भाषाएं और नेटिव एंड्रॉइड',
         iconAsset: 'mobile',
-        skills: ['Kotlin', 'Android SDK', 'Flutter', 'Dart', 'Jetpack Compose', 'Coroutines', 'Dagger / Hilt', 'Java'],
+        skills: [
+          'Kotlin',
+          'Dart',
+          'Java',
+          'Android SDK',
+          'Jetpack Compose',
+          'CameraX',
+          'Coroutines',
+          'Flow',
+        ],
       ),
       SkillCategory(
-        title: 'आर्किटेक्चर और स्टेट',
+        title: 'आर्किटेक्चर और डीआई',
         iconAsset: 'architecture',
-        skills: ['Clean Architecture', 'MVVM', 'LiveData', 'BLoC', 'Riverpod', 'Repository Pattern'],
+        skills: [
+          'Clean Architecture',
+          'Multi-Module',
+          'MVVM',
+          'UDF',
+          'Koin',
+          'Hilt',
+          'RxJava2',
+          'LiveData',
+        ],
       ),
       SkillCategory(
-        title: 'नेटिव विशेषज्ञता',
-        iconAsset: 'other',
-        skills: ['Method Channels', 'Barcode & QR Scanning', 'Foreground Services', 'Background Geolocation', 'BLE', 'WebRTC'],
+        title: 'क्रॉस-प्लेटफ़ॉर्म (फ़्लटर)',
+        iconAsset: 'state',
+        skills: [
+          'Flutter',
+          'Riverpod',
+          'BLoC',
+          'Provider',
+          'Method Channels',
+          'Platform Channels',
+        ],
       ),
       SkillCategory(
-        title: 'डेटा और सिंक',
+        title: 'डेटा और स्टोरेज',
         iconAsset: 'storage',
-        skills: ['Offline-First Sync', 'Room DB', 'SQLCipher', 'SQLite', 'WorkManager'],
+        skills: [
+          'Room DB',
+          'SQLite',
+          'Isar',
+          'sqflite',
+          'Firebase RTDB',
+          'Encrypted SharedPrefs',
+          'Offline-First Sync',
+        ],
       ),
       SkillCategory(
-        title: 'नेटवर्किंग और क्लाउड',
+        title: 'नेटवर्किंग और हार्डवेयर',
         iconAsset: 'networking',
-        skills: ['Easebuzz Payment Gateway', 'Retrofit', 'Dio', 'Coroutines & Flow', 'REST APIs', 'WebSockets', 'Firebase'],
+        skills: [
+          'Retrofit',
+          'RESTful APIs',
+          'Firebase FCM',
+          'Payment Gateways',
+          'ZXing Core (QR)',
+          'Bluetooth / BLE',
+          'GPS & Location',
+          'Foreground Services',
+          'NDK / JNI',
+        ],
+      ),
+      SkillCategory(
+        title: 'टूल्स और मेथडोलॉजी',
+        iconAsset: 'tools',
+        skills: [
+          'Git',
+          'GitHub',
+          'GitHub Actions',
+          'Bitbucket',
+          'CI/CD Pipelines',
+          'Postman',
+          'Android Studio',
+          'Agile / Scrum',
+          'Material Design 3',
+        ],
       ),
     ],
     experience: [
@@ -840,27 +1233,27 @@ class ProfileData {
         period: 'सितंबर 2020 – वर्तमान',
         isCurrent: true,
         highlights: [
-          'घरेका कंज्यूमर ऐप, घरेका पीएमटी, रिटेल सीआरएम, बिल्डिस्तान और परिवार ऐप का निर्माण किया।',
-          'जावा से कोटलिन में माइग्रेशन करके क्रैश दर 20% कम की और प्रदर्शन 20% बढ़ाया।',
+          'घरेका पीएमटी, घरेका कंज्यूमर ऐप, परिवार ऐप, बिल्डिस्तान और रिटेल सीआरएम का निर्माण किया।',
+          'जावा से कोटलिन और जेटपैक कंपोज़ में माइग्रेशन करके क्रैश दर 20% कम की और प्रदर्शन 20% बढ़ाया।',
         ],
       ),
       ExperienceItem(
         company: 'डीसीसी सर्विसेज प्राइवेट लिमिटेड',
-        role: 'एसोसिएट कंसल्टेंट',
+        role: 'एंड्रॉइड डेवलपर (एसोसिएट कंसल्टेंट)',
         period: 'जनवरी 2020 – सितंबर 2020',
-        highlights: ['डॉक्टरलाइफ टेलीमेडिसिन एप्लिकेशन में WebRTC और SQLCipher विकसित किया।'],
+        highlights: ['डॉक्टरलाइफ हेल्थकेयर ऐप में अपॉइंटमेंट बुकिंग, पेशेंट रिकॉर्ड और SQLite स्टोरेज विकसित किया (Java, Android SDK, REST APIs)।'],
       ),
       ExperienceItem(
         company: 'मैट्रिक्स मीडिया सॉल्यूशन प्राइवेट लिमिटेड',
-        role: 'एंड्रॉइड और फ़्लटर डेवलपर',
+        role: 'एंड्रॉइड डेवलपर',
         period: 'नवंबर 2018 – दिसंबर 2019',
-        highlights: ['स्टाफर ऐप में कैलेंडर सिंक और मेथड चैनल विकसित किए।'],
+        highlights: ['स्टाफर वर्कफोर्स ऐप में कर्मचारी शेड्यूलिंग, रियल-टाइम शिफ्ट ट्रैकिंग और GPS लोकेशन सर्विसेज विकसित कीं (Retrofit, REST APIs)।'],
       ),
       ExperienceItem(
-        company: 'नेट आईटी सॉल्व्ड प्राइवेट लिमिटेड',
-        role: 'मोबाइल एप्लिकेशन डेवलपर',
-        period: 'अप्रैल 2017 – अक्टूबर 2018',
-        highlights: ['कैप्टन लॉजिस्टिक्स में रियल-टाइम जीपीएस और मैसेज क्लब में बैच नोटिफिकेशन बनाए।'],
+        company: 'नैटिट सॉल्व्ड प्राइवेट लिमिटेड',
+        role: 'एंड्रॉइड डेवलपर (जूनियर)',
+        period: 'अप्रैल 2017 – नवंबर 2018',
+        highlights: ['कैप्टन लॉजिस्टिक्स में Google Maps और बैकग्राउंड लोकेशन ट्रैकिंग तथा मसाज क्लब (massageclub.ca) बुकिंग ऐप बनाया।'],
       ),
     ],
     projects: _verifiedProjects,
@@ -961,7 +1354,7 @@ class ProfileData {
       'एमवीवीएम आर्किटेक्चर',
       'क्लीन आर्किटेक्चर',
       'कोरुटीन्स और फ्लो',
-      'रूम डीबी और एसक्यूएलसाइफर',
+      'रूम डीबी और एन्क्रिप्टेड प्रेफरेंसेज',
       'प्रोडक्शन रिलीज',
     ],
   );
