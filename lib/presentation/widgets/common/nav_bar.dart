@@ -490,10 +490,10 @@ class _Logo extends StatelessWidget {
       cursor: onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
       child: GestureDetector(
         onTap: onTap,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final showWordmark = constraints.maxWidth >= 92;
+            final badge = Container(
               width: logoSize,
               height: logoSize,
               decoration: BoxDecoration(
@@ -518,38 +518,52 @@ class _Logo extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Flexible(
-              child: FittedBox(
+            );
+            if (!showWordmark) {
+              return FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(
-                  'JAYAJIT DUTTA',
-                  maxLines: 1,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: isVeryCompact ? 1.0 : (isCompact ? 1.4 : 2.0),
-                    fontSize: textFontSize,
-                    color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
-                    shadows: [
-                      if (isDark)
-                        Shadow(
-                          color: AppColors.flutterBlue.withValues(alpha: 0.25),
-                          blurRadius: 10,
-                          offset: const Offset(0, 1),
-                        )
-                      else
-                        const Shadow(
-                          color: Color(0x15000000),
-                          blurRadius: 4,
-                          offset: Offset(0, 1),
-                        ),
-                    ],
+                alignment: Alignment.centerLeft,
+                child: badge,
+              );
+            }
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                badge,
+                const SizedBox(width: 10),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'JAYAJIT DUTTA',
+                      maxLines: 1,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: isVeryCompact ? 1.0 : (isCompact ? 1.4 : 2.0),
+                        fontSize: textFontSize,
+                        color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
+                        shadows: [
+                          if (isDark)
+                            Shadow(
+                              color: AppColors.flutterBlue.withValues(alpha: 0.25),
+                              blurRadius: 10,
+                              offset: const Offset(0, 1),
+                            )
+                          else
+                            const Shadow(
+                              color: Color(0x15000000),
+                              blurRadius: 4,
+                              offset: Offset(0, 1),
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
+              ],
+            );
+          },
         ),
       ),
     );

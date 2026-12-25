@@ -525,7 +525,7 @@ class _MetricDivider extends StatelessWidget {
 // ---------------------------------------------------------------------------
 // Bento Tile D: Interactive Tech Stack Radar (Span 2 cols)
 // ---------------------------------------------------------------------------
-enum TechLayerCategory { all, coreUi, stateArch, systemNative }
+enum TechLayerCategory { all, coreUi, stateArch, genAiMl, systemNative }
 
 class _TechRadarTileD extends StatefulWidget {
   const _TechRadarTileD();
@@ -541,25 +541,45 @@ class _TechRadarTileDState extends State<_TechRadarTileD> {
     // Core & UI
     _TechSkillItem('Kotlin', TechLayerCategory.coreUi, AppColors.emerald),
     _TechSkillItem('Dart', TechLayerCategory.coreUi, AppColors.electricCyan),
+    _TechSkillItem('Java', TechLayerCategory.coreUi, Color(0xFFF59E0B)),
     _TechSkillItem('Jetpack Compose', TechLayerCategory.coreUi, AppColors.emerald),
     _TechSkillItem('Flutter', TechLayerCategory.coreUi, AppColors.electricCyan),
     _TechSkillItem('Android SDK', TechLayerCategory.coreUi, AppColors.emerald),
-    _TechSkillItem('Java', TechLayerCategory.coreUi, Color(0xFFF59E0B)),
+    _TechSkillItem('CameraX', TechLayerCategory.coreUi, AppColors.emerald),
+    _TechSkillItem('Material Design 3', TechLayerCategory.coreUi, Color(0xFFA855F7)),
 
     // State & Architecture
     _TechSkillItem('Clean Architecture', TechLayerCategory.stateArch, Color(0xFFA855F7)),
+    _TechSkillItem('Multi-Module', TechLayerCategory.stateArch, Color(0xFFA855F7)),
+    _TechSkillItem('MVVM / UDF', TechLayerCategory.stateArch, AppColors.emerald),
     _TechSkillItem('Riverpod', TechLayerCategory.stateArch, AppColors.electricCyan),
     _TechSkillItem('BLoC', TechLayerCategory.stateArch, AppColors.electricCyan),
-    _TechSkillItem('MVVM', TechLayerCategory.stateArch, AppColors.emerald),
-    _TechSkillItem('Room DB (SQLite)', TechLayerCategory.stateArch, Color(0xFFF59E0B)),
+    _TechSkillItem('Provider', TechLayerCategory.stateArch, AppColors.electricCyan),
+    _TechSkillItem('Hilt / Koin', TechLayerCategory.stateArch, AppColors.emerald),
     _TechSkillItem('Coroutines / Flow', TechLayerCategory.stateArch, AppColors.emerald),
+    _TechSkillItem('RxJava2 / LiveData', TechLayerCategory.stateArch, AppColors.emerald),
+    _TechSkillItem('Room DB / Isar / SQLite', TechLayerCategory.stateArch, Color(0xFFF59E0B)),
+
+    // Generative AI & On-Device ML
+    _TechSkillItem('Gemini API', TechLayerCategory.genAiMl, Color(0xFFA855F7)),
+    _TechSkillItem('OpenAI API', TechLayerCategory.genAiMl, Color(0xFFA855F7)),
+    _TechSkillItem('ML Kit (OCR & Vision)', TechLayerCategory.genAiMl, AppColors.electricCyan),
+    _TechSkillItem('Cloud Vision API', TechLayerCategory.genAiMl, AppColors.electricCyan),
+    _TechSkillItem('LiteRT (TFLite)', TechLayerCategory.genAiMl, AppColors.emerald),
+    _TechSkillItem('MediaPipe Vision', TechLayerCategory.genAiMl, AppColors.emerald),
 
     // System & Native
     _TechSkillItem('Method Channels', TechLayerCategory.systemNative, AppColors.electricCyan),
-    _TechSkillItem('NDK / JNI C++', TechLayerCategory.systemNative, Color(0xFFA855F7)),
+    _TechSkillItem('NDK / JNI', TechLayerCategory.systemNative, Color(0xFFA855F7)),
+    _TechSkillItem('ZXing Core (QR)', TechLayerCategory.systemNative, AppColors.electricCyan),
+    _TechSkillItem('Payment Gateways', TechLayerCategory.systemNative, Color(0xFFF59E0B)),
     _TechSkillItem('Bluetooth / BLE', TechLayerCategory.systemNative, AppColors.emerald),
     _TechSkillItem('Foreground Services', TechLayerCategory.systemNative, AppColors.emerald),
+    _TechSkillItem('GPS & Location', TechLayerCategory.systemNative, AppColors.emerald),
+    _TechSkillItem('Encrypted SharedPrefs', TechLayerCategory.systemNative, Color(0xFFF59E0B)),
     _TechSkillItem('Offline-First Sync', TechLayerCategory.systemNative, AppColors.electricCyan),
+    _TechSkillItem('Retrofit / REST APIs', TechLayerCategory.systemNative, AppColors.electricCyan),
+    _TechSkillItem('Firebase RTDB & FCM', TechLayerCategory.systemNative, Color(0xFFF59E0B)),
     _TechSkillItem('CI/CD GitHub Actions', TechLayerCategory.systemNative, Color(0xFFF59E0B)),
   ];
 
@@ -629,6 +649,11 @@ class _TechRadarTileDState extends State<_TechRadarTileD> {
                     label: 'State & Arch',
                     isSelected: _activeCategory == TechLayerCategory.stateArch,
                     onTap: () => setState(() => _activeCategory = TechLayerCategory.stateArch),
+                  ),
+                  _CategoryFilterPill(
+                    label: 'GenAI & ML',
+                    isSelected: _activeCategory == TechLayerCategory.genAiMl,
+                    onTap: () => setState(() => _activeCategory = TechLayerCategory.genAiMl),
                   ),
                   _CategoryFilterPill(
                     label: 'System & Native',

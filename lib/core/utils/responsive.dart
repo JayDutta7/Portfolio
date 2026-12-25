@@ -44,9 +44,9 @@ class Responsive {
   static bool isDesktopOrWider(BuildContext context) =>
       MediaQuery.sizeOf(context).width >= Breakpoints.tablet;
 
-  /// True when the viewport is wide enough for the full horizontal navbar (>= 1150px).
+  /// True when the viewport is wide enough for the full horizontal navbar (>= 1240px).
   static bool isDesktopNavBar(BuildContext context) =>
-      MediaQuery.sizeOf(context).width >= 1150;
+      MediaQuery.sizeOf(context).width >= 1240;
 
   /// Horizontal page padding that scales with viewport size.
   static double pagePadding(BuildContext context) {

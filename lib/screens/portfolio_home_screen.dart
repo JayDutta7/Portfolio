@@ -6,6 +6,7 @@ import '../core/utils/resume_download/resume_download.dart';
 import '../presentation/viewmodels/profile_viewmodel.dart';
 import '../sections/bento_hero_section.dart';
 import '../sections/career_timeline_section.dart';
+import '../sections/personal_projects_section.dart';
 import '../sections/projects_architecture_section.dart';
 import '../theme/app_theme.dart';
 import '../widgets/floating_nav_bar.dart';
@@ -180,6 +181,12 @@ class _PortfolioHomeScreenState extends ConsumerState<PortfolioHomeScreen> {
                             child: ProjectsArchitectureSection(
                               sectionKey: _architectureKey,
                             ),
+                          ),
+                          const SizedBox(height: 80),
+
+                          // Personal R&D Projects (GenAI, On-Device ML & Flutter Web)
+                          PersonalProjectsSection(
+                            projects: profile.projects,
                           ),
                           const SizedBox(height: 80),
 

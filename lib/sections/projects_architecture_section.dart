@@ -1113,87 +1113,80 @@ class ArchitectureBlueprint {
 final List<EnterpriseCaseStudy> _enterpriseCaseStudies = [
   // 1. Retail CRM (Shyam Steel)
   const EnterpriseCaseStudy(
-    title: 'Retail CRM (Field-Force Automation)',
+    title: 'Retail CRM (Field-Force Management)',
     company: 'Shyam Steel Industries Ltd.',
-    roleAndPeriod: 'Lead Android Developer · 2021 – 2024',
-    platformSummary: 'Native Android · Kotlin · Clean MVVM',
+    roleAndPeriod: 'Senior Android Developer · 2021 – 2024',
+    platformSummary: 'Native Android · Kotlin · MVVM · Clean Architecture',
     problemSolved:
-        'A distributed field sales force of hundreds of sales executives operating across rural retail corridors '
-        'with patchy cellular reception required automated physical dealer visit validation and real-time order bookings '
-        'without battery drain or connectivity loss.',
+        'Distributed retail field teams working across low-connectivity territories required an offline-first '
+        'Android CRM with local data caching, bidirectional synchronization, dealer check-ins, and GPS workflow automation.',
     businessImpact:
-        'Boosted daily dealer visit compliance by 45%, reduced 8-hour shift battery consumption by 38% '
-        '(under 4% total drain), and reliably processed over ₹100M+ in quarterly dealer orders.',
+        'Enabled dependable offline-first field operations with automated dealer check-ins, bidirectional Room-to-server '
+        'sync, and GPS workflow automation across diverse Android devices.',
     techChips: [
       'Kotlin',
-      'Native Android SDK',
+      'Android SDK',
       'MVVM',
       'Clean Architecture',
       'Room DB',
-      'WorkManager',
-      'Foreground Services',
-      'FusedLocationProvider',
-      'RxJava',
-      'Coroutines',
+      'Retrofit',
+      'Offline-First Sync',
+      'GPS Location Services',
     ],
     screenshotUrl: 'assets/images/crm.jpeg',
     links: [],
     accentColor: AppColors.emerald,
     blueprint: ArchitectureBlueprint(
-      presentationLayer: 'MVVM + LiveData & DataBinding',
+      presentationLayer: 'MVVM + Lifecycle-Aware UI',
       presentationDetails: [
-        'Lifecycle-aware ViewModel state streams observing Room SQLite livedata',
-        'Geo-fenced dealer visit check-in screens with dynamic proximity validation',
+        'ViewModels observing Room-backed state streams for dealer check-in and visit screens',
+        'Responsive Android UI supporting offline indicators and pending-sync states',
       ],
-      domainLayer: 'Pure Kotlin UseCases & Repositories',
+      domainLayer: 'Kotlin UseCases & Repository Contracts',
       domainDetails: [
-        'CheckInDealerUseCase with biometric and timestamp verification',
-        'GeoFenceValidator computing Haversine distance to registered store coords',
-        'OrderBookingEngine validating credit limits and inventory rules',
+        'Dealer check-in and field visit workflow automation rules',
+        'Bidirectional sync conflict resolution coordinating local and remote updates',
       ],
-      dataLayer: 'Room SQLite (Single Source of Truth) & HTTP Sync',
+      dataLayer: 'Room DB (Local Cache) & Retrofit REST APIs',
       dataDetails: [
-        'Atomic SQLite transactions with multi-table relation caching',
-        'WorkManager background sync worker with exponential backoff and network constraints',
-        'Retrofit HTTP client with token refresh interceptors and request batching',
+        'Room local data caching acting as the single source of truth during outages',
+        'Retrofit RESTful API client handling bidirectional synchronization with backend services',
       ],
-      platformBridgeLayer: 'Android Foreground Services & Sensors',
+      platformBridgeLayer: 'Android GPS & Background Location Services',
       platformBridgeDetails: [
-        'High-priority Foreground Service with persistent low-power notification channel',
-        'FusedLocationProvider shifting GPS polling frequency via accelerometer activity',
-        'OEM battery optimization guard preventing OS process termination',
+        'Real-time GPS location services automating field dealer visit verification',
+        'Lifecycle-safe background execution tuned for field workforce devices',
       ],
       architectureSpecs: {
-        'State Model': 'MVVM + Reactive LiveData',
-        'Storage': 'Room SQLite (SSOT)',
-        'Background Sync': 'WorkManager + Exponential Backoff',
-        'Location Telemetry': 'Adaptive FusedLocation Sensor Gated',
+        'State Model': 'MVVM + Clean Architecture',
+        'Storage': 'Room DB (Offline Cache)',
+        'Sync': 'Bidirectional Offline-First',
+        'Networking': 'Retrofit + RESTful APIs',
       },
     ),
   ),
 
   // 2. Ghareka PMT (Shyam Steel)
   const EnterpriseCaseStudy(
-    title: 'Ghareka PMT (Civil Engineering Management)',
+    title: 'Ghareka PMT (Enterprise Field CRM)',
     company: 'Shyam Steel Industries Ltd.',
-    roleAndPeriod: 'Principal Native Android Architect · 2025 – Present',
-    platformSummary: 'Native Android · Jetpack Compose · MVI/MVVM',
+    roleAndPeriod: 'Native Android Developer · 2025 – Present',
+    platformSummary: 'Native Android · Kotlin · Jetpack Compose · MVVM',
     problemSolved:
-        'Civil site supervisors operating in cellular dead zones at remote construction sites needed '
-        'an infallible mobile tool to capture complex engineering inspection logs, safety audits, and photo evidence '
-        'with zero risk of data loss upon disconnection.',
+        'Project site teams needed a modern native Android field CRM for project site check-ins, '
+        'automated check-outs, continuous background GPS tracking, and daily attendance synchronization.',
     businessImpact:
-        '100% elimination of paper inspection logs, zero data loss reports across 500+ active enterprise project sites, '
-        'and 25% faster site clearance turnaround.',
+        'Streamlined on-site check-in/check-out workflows and daily attendance synchronization across web '
+        'and Android operations (pmt.ghareka.com).',
     techChips: [
       'Jetpack Compose',
       'Kotlin',
-      'Clean Architecture',
+      'MVVM',
       'Room DB',
-      'WorkManager',
-      'Coroutines / Flow',
       'Retrofit',
-      'Material 3',
+      'Coroutines / Flow',
+      'Foreground Services',
+      'Background GPS',
     ],
     screenshotUrl: 'assets/images/ghareka_pmt.jpeg',
     links: [
@@ -1205,61 +1198,58 @@ final List<EnterpriseCaseStudy> _enterpriseCaseStudies = [
     ],
     accentColor: AppColors.electricCyan,
     blueprint: ArchitectureBlueprint(
-      presentationLayer: '100% Declarative Jetpack Compose',
+      presentationLayer: 'Declarative Jetpack Compose & Material 3',
       presentationDetails: [
-        'Single-Activity architecture driven entirely by Compose Navigation and Material 3',
-        'Unidirectional data flow (UDF) powered by Kotlin StateFlow and MVI Reducer',
+        'Compose screens driven by MVVM ViewModel state flows and unidirectional data flow (UDF)',
+        'Clear check-in, automated check-out, and daily attendance tracking UX',
       ],
-      domainLayer: 'Inspection & Milestone Business Logic',
+      domainLayer: 'Site Attendance & Check-In Workflows',
       domainDetails: [
-        'InspectionAuditUseCase validating mandatory civil engineering criteria',
-        'MilestoneValidationPipeline orchestrating phase completion checks',
-        'Asynchronous bitmap downsampling isolate maintaining 60 FPS UI responsiveness',
+        'Project site check-in and automated check-out state coordination',
+        'Daily attendance validation and synchronization orchestration',
       ],
-      dataLayer: 'Room SQLite SSOT & Jetpack WorkManager',
+      dataLayer: 'Room DB & Retrofit Synchronization',
       dataDetails: [
-        'Scoped atomic Room DB transactions ensuring zero half-written audits',
-        'Multipart upload worker streaming compressed photo evidence to cloud storage',
-        'Offline audit queue with conflict resolution and cryptographic checksums',
+        'Room local persistence buffering site check-ins and attendance records',
+        'Retrofit RESTful APIs synchronizing daily logs with pmt.ghareka.com',
       ],
-      platformBridgeLayer: 'CameraX & Hardware Storage Framework',
+      platformBridgeLayer: 'Continuous Background GPS & Foreground Services',
       platformBridgeDetails: [
-        'CameraX direct hardware capture with auto-focus and flash metering',
-        'Scoped Storage Access Framework for localized encrypted file persistence',
-        'Network capabilities callback monitor triggering opportunistic sync',
+        'Continuous background GPS tracking during active field shifts',
+        'Android Foreground Service notification pipeline preserving reliable location updates',
       ],
       architectureSpecs: {
-        'UI Engine': '100% Jetpack Compose (Declarative)',
-        'Architecture': 'Single-Activity Clean MVI',
-        'Local DB': 'Room SQLite with Atomic Transactions',
-        'Evidence Engine': 'CameraX + Coroutines Bitmap Compression',
+        'UI Engine': 'Jetpack Compose (Declarative)',
+        'Architecture': 'MVVM + UDF',
+        'Local DB': 'Room DB',
+        'Tracking': 'Continuous Background GPS',
       },
     ),
   ),
 
-  // 3. Ghareka Consumer App, Buildistan & Pariwar (Shyam Steel)
+  // 3. Ghareka Consumer App, Buildistan & Pariwar App (Shyam Steel)
   const EnterpriseCaseStudy(
-    title: 'Ghareka Ecosystem: Consumer, Buildistan & Pariwar',
+    title: 'Ghareka Consumer App, Buildistan & Pariwar App',
     company: 'Shyam Steel Industries Ltd.',
-    roleAndPeriod: 'Lead Flutter Developer · 2023 – Present',
-    platformSummary: 'Cross-Platform Flutter · Dart · Clean Architecture',
+    roleAndPeriod: 'Flutter Developer · 2023 – Present',
+    platformSummary: 'Cross-Platform Flutter · Dart · Riverpod & BLoC',
     problemSolved:
-        'Unified cross-platform ecosystem serving three mission-critical domains: consumer structural steel estimators '
-        'calculating reinforcement bar matrices (Ghareka), dynamic multi-vendor B2B procurement marketplace with '
-        'Easebuzz payment processing (Buildistan), and trade loyalty rewards with high-speed barcode/QR coupon scanning (Pariwar).',
+        'Cross-platform Android and iOS ecosystem powering homeowner construction tracking & milestone timelines '
+        '(Ghareka Consumer App), B2B buyer-seller procurement marketplace with Easebuzz checkout (Buildistan), '
+        'and multi-tier distributor/dealer collaboration with live inventory, orders, and loyalty rewards (Pariwar App).',
     businessImpact:
-        '100,000+ monthly QR scans with 0 replay fraud incidents, 4.5★ app store rating, 40% reduction in pre-sales inquiries, '
-        'and processing over 1,500 daily bulk B2B material RFQs.',
+        'Shipped across Google Play Store and Apple App Store, including 5K+ downloads on Buildistan and '
+        'a 4.5★ rating with 5K+ downloads on Pariwar App.',
     techChips: [
       'Flutter',
       'Dart',
       'Riverpod',
       'BLoC',
-      'Clean Architecture',
+      'MVVM',
+      'REST APIs',
+      'Firebase Push Notifications',
+      'sqflite',
       'Easebuzz Payment Gateway',
-      'Google ML Kit',
-      'HMAC-SHA256',
-      'Method Channels',
     ],
     screenshotUrl: 'assets/images/ghareka.jpeg',
     links: [
@@ -1274,175 +1264,166 @@ final List<EnterpriseCaseStudy> _enterpriseCaseStudies = [
         type: ProjectLinkType.playStore,
       ),
       ProjectLink(
-        label: 'Pariwar Loyalty',
+        label: 'Pariwar App',
         url: 'https://play.google.com/store/apps/details?id=com.shyamsteel.pariwar',
         type: ProjectLinkType.playStore,
       ),
     ],
     accentColor: AppColors.emerald,
     blueprint: ArchitectureBlueprint(
-      presentationLayer: 'Flutter Material 3 + Riverpod & BLoC',
+      presentationLayer: 'Flutter UI + Riverpod & BLoC',
       presentationDetails: [
-        'Consumer app: Riverpod state orchestration with reactive estimation form states',
-        'Buildistan: Event-driven BLoC multi-vendor cart state machine with optimistic updates',
-        'Pariwar: High-contrast stockyard scanner viewport with visual scan confirmation',
+        'Ghareka Consumer & Pariwar App: Riverpod state management with MVVM architecture',
+        'Buildistan: Event-driven BLoC architecture for B2B procurement workflows',
       ],
-      domainLayer: 'Mathematical Estimators & Cryptographic Engine',
+      domainLayer: 'Construction, Commerce & Loyalty Flows',
       domainDetails: [
-        'StructuralSteelEstimator offloaded to Dart background Isolates (60 FPS sustained)',
-        'MultiVendorCartSplitter computing tiered volume discounts and distinct supplier lead times',
-        'HMAC-SHA256 CouponVerifier with local rolling nonce verification',
+        'Real-time construction progress updates and homeowner milestone timelines',
+        'Multi-tier distributor/dealer inventory, order placement, and reward point logic',
+        'B2B buyer-seller trade workflows and Easebuzz checkout handling',
       ],
-      dataLayer: 'Resilient Dio Interceptors & Local SQLite Ledgers',
+      dataLayer: 'RESTful APIs, sqflite & Firebase',
       dataDetails: [
-        'Dio network client with automatic JWT token refresh and exponential backoff retry',
-        'SQLite local cart persistence preventing state drift during interrupted checkouts',
-        'Encrypted SQLCipher transactional ledger for verified offline scan credits',
+        'REST API integrations powering catalogs, milestones, inventory, and orders',
+        'sqflite local database persistence for Buildistan marketplace data',
+        'Firebase integration and Push Notifications (FCM) across Android and iOS',
       ],
-      platformBridgeLayer: 'Method Channels to Native Android / iOS',
+      platformBridgeLayer: 'Platform / Method Channels & Payment SDKs',
       platformBridgeDetails: [
-        'Bidirectional Method Channels bridging Google ML Kit Barcode hardware scanner',
-        'Native CameraX autofocus & exposure compensation for glare-resistant outdoor scanning',
-        'Easebuzz Payment Gateway native SDK bridge with cryptographic hash signature checks',
+        'Easebuzz Payment Gateway integration for cross-platform digital trade payments',
+        'Platform / Method Channels bridging native Android and iOS device capabilities',
       ],
       architectureSpecs: {
-        'Cross-Platform UI': 'Flutter 3.x + Dart',
-        'State Management': 'Riverpod (Consumer/Pariwar) & BLoC (Buildistan)',
-        'Native Bridges': 'Method Channels (ML Kit, Easebuzz)',
-        'Security': 'HMAC-SHA256 Nonce Verification & SQLCipher',
+        'Cross-Platform UI': 'Flutter + Dart (Android & iOS)',
+        'State Management': 'Riverpod (Ghareka/Pariwar) & BLoC (Buildistan)',
+        'Storage': 'sqflite + Remote REST APIs',
+        'Integrations': 'Firebase FCM & Easebuzz Gateway',
       },
     ),
   ),
 
-  // 4. Captain Logistics & Message Club (Nat IT Solved Pvt Ltd)
+  // 4. Captain Logistics & Massage Club (Natit Solved Pvt. Ltd.)
   const EnterpriseCaseStudy(
-    title: 'Captain Logistics & Message Club Platform',
-    company: 'Nat IT Solved Pvt. Ltd.',
-    roleAndPeriod: 'Android Application Developer · 2017 – 2019',
-    platformSummary: 'Native Android · Kotlin · Real-Time Telemetry',
+    title: 'Captain Logistics & Massage Club',
+    company: 'Natit Solved Pvt. Ltd.',
+    roleAndPeriod: 'Android Developer (Junior) · Apr 2017 – Nov 2018',
+    platformSummary: 'Native Android · Java · Google Maps API · REST APIs',
     problemSolved:
-        'Commercial fleet operators required sub-second vehicle telemetry, automated driver dispatch, '
-        'and live route turn-by-turn routing concurrently with a high-throughput CRM broadcast messaging app '
-        'capable of dispatching 10,000 burst notifications without thread starvation or UI jank.',
+        'Fleet drivers and dispatchers needed live route updates and consignment status sync (Captain Logistics), '
+        'while an on-demand in-home wellness platform (massageclub.ca) required coordinated client and therapist '
+        'scheduling, geolocation-based therapist matching, treatment customization, and booking management.',
     businessImpact:
-        'Achieved sub-200ms telemetry streaming latency, 30% decrease in fleet idle time, and '
-        'dispatched 5M+ monthly notifications with 99.95% delivery receipt accuracy.',
+        'Delivered real-time logistics visibility for drivers and dispatchers and shipped dual client/therapist '
+        'booking workflows on Play Store for massageclub.ca while resolving critical production bugs and UI bottlenecks.',
     techChips: [
-      'Native Android',
-      'Kotlin',
-      'MVVM',
-      'LiveData',
-      'WebSockets',
-      'Google Maps SDK',
-      'Foreground Services',
-      'Room DB',
-      'Retrofit',
-      'FCM Batch Dispatch',
+      'Android SDK',
+      'Java',
+      'Google Maps API',
+      'Background Location Services',
+      'REST APIs',
+      'JSON',
+      'Material UI',
     ],
     screenshotUrl: 'assets/images/massageclub.jpg',
     links: [
       ProjectLink(
-        label: 'Message Club Play Store',
+        label: 'Massage Club Play Store',
         url: 'https://play.google.com/store/apps/details?id=com.massageclub&hl=en',
         type: ProjectLinkType.playStore,
+      ),
+      ProjectLink(
+        label: 'massageclub.ca',
+        url: 'https://massageclub.ca',
+        type: ProjectLinkType.web,
       ),
     ],
     accentColor: AppColors.electricCyan,
     blueprint: ArchitectureBlueprint(
-      presentationLayer: 'MVVM + LiveData & Custom Maps Overlays',
+      presentationLayer: 'Material UI & Google Maps Route Views',
       presentationDetails: [
-        'Hardware-accelerated Google Maps SDK overlay rendering hundreds of live vehicles',
-        'Custom vehicle marker animations with bearing interpolation and route polylines',
-        'High-density notification campaign preview and broadcast dispatch dashboard',
+        'Driver and dispatcher screens showing live route updates and consignment statuses',
+        'Client and therapist booking flows with treatment customization and scheduling UI',
       ],
-      domainLayer: 'Telemetry & Deduplication Engines',
+      domainLayer: 'Logistics Tracking & Booking Matching Logic',
       domainDetails: [
-        'LiveTelemetryStreamHandler buffering continuous GPS breadcrumbs with Kalman filtering',
-        'RoutePolylineSmoother optimizing path points before screen render',
-        'MessageDeduplicationUseCase processing burst notification payloads up to 10,000 items',
+        'Consignment status synchronization connecting drivers and dispatchers',
+        'Geolocation-based therapist matching and secure appointment booking management',
       ],
-      dataLayer: 'Room FIFO Queues & Batch HTTP Pipelines',
+      dataLayer: 'REST APIs & JSON Serialization',
       dataDetails: [
-        'Prioritized Room DB FIFO message queue maintaining sub-15ms local query responses',
-        'Retrofit HTTP adaptive connection pooling for high-throughput batch dispatches',
-        'Local SQLite breadcrumb store with auto-retransmit on connection restore',
+        'RESTful API integrations powering live tracking updates and booking payloads',
+        'Structured JSON parsing across treatment options, appointments, and status events',
       ],
-      platformBridgeLayer: 'Continuous Telemetry Foreground Service & WebSockets',
+      platformBridgeLayer: 'Google Maps API & Background Location Services',
       platformBridgeDetails: [
-        'Dedicated Android Foreground Service gathering continuous GPS telemetry',
-        'WebSocket client with automated ping-pong keepalive and reconnect daemon',
-        'FCM high-priority push dispatch receiver with notification channel grouping',
+        'Google Maps API rendering routes and proximity-based therapist matching',
+        'Background Location Services reporting real-time driver coordinates',
       ],
       architectureSpecs: {
-        'Streaming Protocol': 'WebSockets (Sub-200ms Latency)',
-        'Mapping Engine': 'Google Maps SDK Hardware Overlays',
-        'Queueing': 'Room DB Prioritized FIFO Buffer',
-        'Throughput': '5M+ Monthly Broadcast Payloads',
+        'Platform': 'Native Android (Java / Android SDK)',
+        'Maps & Location': 'Google Maps API + Background Location',
+        'Networking': 'REST APIs + JSON',
+        'UI': 'Material UI + Build Verification Testing',
       },
     ),
   ),
 
   // 5. Staffer (Matrix Media Solution) & Drlife (DCC Services)
   const EnterpriseCaseStudy(
-    title: 'Staffer & DrLife Telemedicine Platform',
+    title: 'Staffer & Drlife Healthcare Platform',
     company: 'Matrix Media Solution & DCC Services',
-    roleAndPeriod: 'Android Engineer / Consultant · 2018 – 2020',
-    platformSummary: 'Native Android · Kotlin · WebRTC C++ · SQLCipher',
+    roleAndPeriod: 'Android Developer / Associate Consultant · Nov 2018 – Sep 2020',
+    platformSummary: 'Native Android · Java · Retrofit · SQLite · GPS',
     problemSolved:
-        'Workforce shift scheduling app requiring two-way synchronization with native Android calendars and conflict resolution, '
-        'paired with a telemedicine platform delivering ultra-low-latency encrypted video consultations and HIPAA-compliant patient medical records.',
+        'Employee scheduling, real-time shift tracking, and field workforce management across diverse Android OS '
+        'versions (Staffer), plus a customized healthcare app for appointment booking and patient record management '
+        'optimized for low memory footprint across varied Android hardware (Drlife).',
     businessImpact:
-        'Eliminated 80% of workforce shift disputes, automated reminders for 15,000+ frontline workers, '
-        'conducted 20,000+ secure remote teleconsultations with a 99.4% connection rate, and passed 100% of HIPAA security audits.',
+        'Optimized execution speed and reduced memory leaks on low-to-mid range Android devices for Staffer while '
+        'delivering responsive healthcare UI components with reduced memory footprint for Drlife.',
     techChips: [
-      'Native Android',
-      'Kotlin',
-      'WebRTC C++',
-      'SQLCipher AES-256',
-      'Android CalendarProvider',
-      'MVVM',
-      'LiveData',
-      'Clean Architecture',
+      'Android SDK',
+      'Java',
       'Retrofit',
+      'REST APIs',
+      'SQLite',
+      'GPS Location Services',
     ],
     screenshotUrl: null,
     links: [
       ProjectLink(
-        label: 'GitHub Codebase',
+        label: 'GitHub',
         url: 'https://github.com/JayDutta7',
         type: ProjectLinkType.github,
       ),
     ],
     accentColor: Color(0xFFA855F7),
     blueprint: ArchitectureBlueprint(
-      presentationLayer: 'Lifecycle-Safe MVVM & WebRTC Canvas',
+      presentationLayer: 'Responsive Android Layouts & Navigation',
       presentationDetails: [
-        'WebRTC SurfaceViewRenderer custom video canvas with hardware scaling and aspect ratio fitting',
-        'Interactive shift availability matrix and roster conflict alert dialogs',
+        'Shift scheduling and real-time attendance UI tuned for low-to-mid range hardware',
+        'Healthcare appointment booking and patient record flows with intuitive navigation',
       ],
-      domainLayer: 'Roster Logic & WebRTC Signaling Protocols',
+      domainLayer: 'Workforce & Healthcare Workflows',
       domainDetails: [
-        'ShiftConflictResolver analyzing overlapping shift requests across multiple time zones',
-        'WebRTCSignalingChannel negotiating SDP offers/answers and ICE candidate trickle',
-        'EncryptedPrescriptionManager validating digital signatures before cloud archival',
+        'Employee scheduling, shift tracking, and third-party API coordination (Staffer)',
+        'Appointment scheduling and patient record lifecycle management (Drlife)',
       ],
-      dataLayer: 'SQLCipher 256-bit AES & Room Offline Cache',
+      dataLayer: 'Retrofit REST APIs & SQLite Storage',
       dataDetails: [
-        'SQLCipher 256-bit AES encrypted SQLite database preventing plaintext patient data exposure',
-        'Room DB offline roster store with two-way reconciliation against remote server',
-        'Retrofit TLS 1.3 encrypted REST client with certificate pinning',
+        'Retrofit third-party REST API integrations across diverse Android OS versions',
+        'SQLite local persistence supporting responsive patient record access',
       ],
-      platformBridgeLayer: 'Native C++ Codecs & Calendar ContentResolver',
+      platformBridgeLayer: 'GPS Location Services & Memory Optimization',
       platformBridgeDetails: [
-        'Native WebRTC C++ wrapper bindings utilizing hardware H.264/VP8 video codecs',
-        'Android CalendarProvider ContentResolver API for bidirectional system calendar synchronization',
-        'Dynamic video bitrate downsampling daemon adapting to fluctuating 3G/4G bandwidth',
+        'GPS Location Services driving field workforce attendance and shift tracking',
+        'Memory leak mitigation and execution-speed profiling on constrained Android hardware',
       ],
       architectureSpecs: {
-        'Video Telemetry': 'Peer-to-Peer WebRTC C++ Hardware Codecs',
-        'Security Standard': '256-bit AES SQLCipher (HIPAA Certified)',
-        'System Integration': 'Android CalendarProvider ContentResolver',
-        'Architecture': 'Clean MVVM with Lifecycle Safety',
+        'Platform': 'Native Android (Android SDK / Java)',
+        'Networking': 'Retrofit + REST APIs',
+        'Storage': 'SQLite',
+        'Optimization': 'Low-Memory Footprint & Leak Reduction',
       },
     ),
   ),

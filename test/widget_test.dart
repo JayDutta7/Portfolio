@@ -51,6 +51,15 @@ void main() {
     expect(find.text('Room DB'), findsWidgets);
     expect(find.text('RxJava'), findsWidgets);
     expect(find.text('Jetpack Compose'), findsWidgets);
+
+    // Verify updated GenAI & On-Device ML skillset and Personal R&D Projects section
+    expect(find.text('GENERATIVE AI & ON-DEVICE ML'), findsOneWidget);
+    expect(find.text('Gemini API'), findsWidgets);
+    expect(find.text('PERSONAL R&D PROJECTS'), findsOneWidget);
+    expect(find.text('SiInterview'), findsOneWidget);
+    expect(find.text('Smart Doc Scanner'), findsOneWidget);
+    expect(find.text('Odometer Scanner'), findsOneWidget);
+    expect(find.text('Personal Portfolio'), findsOneWidget);
   });
 
   testWidgets('Mobile viewport renders without overflow or horizontal scroll clipping', (tester) async {

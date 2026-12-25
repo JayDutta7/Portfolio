@@ -85,7 +85,7 @@ class ProjectLink {
 }
 
 enum ProjectLinkType { playStore, appStore, web, github }
-enum ProjectCategory { shyamSteel, clientSolutions }
+enum ProjectCategory { shyamSteel, clientSolutions, personal }
 
 /// A featured project card + its detail view content.
 class Project {

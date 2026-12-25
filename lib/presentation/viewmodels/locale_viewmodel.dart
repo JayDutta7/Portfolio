@@ -49,7 +49,7 @@ extension AppLanguageX on AppLanguage {
   String get navAbout {
     switch (this) {
       case AppLanguage.bengali: return 'আমার সম্পর্কে';
-      case AppLanguage.hindi: return 'পরিচয়';
+      case AppLanguage.hindi: return 'परिचय';
       case AppLanguage.english: return 'ABOUT';
     }
   }
@@ -79,10 +79,10 @@ extension AppLanguageX on AppLanguage {
       case AppLanguage.hindi:
       case AppLanguage.english:
         return const [
-          'Senior android developer',
-          'Flutter developer',
-          'Ios publisher',
-          'AI - assisted mobile developer',
+          'Senior Android Developer',
+          'Flutter Developer',
+          'iOS Publisher',
+          'AI-Assisted Mobile Developer',
         ];
     }
   }
